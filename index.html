@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to"</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        /* --- RESET E BASE --- */
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 20px 15px;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* --- TIPOGRAFIA --- */
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+            line-height: 1.3;
+        }
+        
+        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
+        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
+        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
+        
+        p, li { font-size: 1rem; margin-bottom: 10px; }
+        
+        .emoji-large { font-size: 1.5rem; }
+        .emoji-small { font-size: 1.2rem; }
+
+        /* --- DESTAQUES E CAIXAS --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 5px solid transparent;
+        }
+
+        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
+        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
+        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
+        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+
+        .example-word { color: #2980b9; font-weight: 700; }
+        
+        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        code, .ipa-symbol {
+            font-family: 'Roboto Mono', monospace;
+            background-color: #f1f1f1;
+            padding: 2px 4px;
+            border-radius: 4px;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        
+        .character-portuguese-phonetics {
+            display: block;
+            color: #27ae60;
+            font-style: italic;
+            font-size: 0.85em;
+            margin-top: 2px;
+        }
+
+        /* --- BOTÃO DE NAVEGAÇÃO --- */
+        .nav-btn {
+            display: block;
+            width: 100%;
+            background-color: #34495e;
+            color: white;
+            text-align: center;
+            padding: 12px;
+            margin: 10px 0;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .nav-btn:hover { background-color: #2c3e50; }
+
+        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        .table-responsive-wrapper {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 100%; 
+        }
+
+        th {
+            background-color: #34495e;
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px 10px;
+            border-bottom: 1px solid #eee;
+            vertical-align: top;
+        }
+
+        tr:nth-child(even) { background-color: #f9f9f9; }
+
+        .details-cell {
+            font-size: 0.9rem;
+            color: #555;
+        }
+        .details-translation {
+            display: block;
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed #ddd;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* --- BOTÃO DE ÁUDIO GERAL --- */
+        .audio-btn-inline {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            vertical-align: middle;
+            margin-left: 5px;
+            padding: 0 5px;
+        }
+        
+        /* --- VOCABULÁRIO: GRID DE CARDS (Mobile First) --- */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        @media (min-width: 600px) {
+            .vocab-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .vocab-item {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+
+        .vocab-text {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .vocab-en {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .vocab-ipa {
+            font-family: 'Roboto Mono', monospace;
+            font-size: 0.85rem;
+            color: #e67e22;
+        }
+
+        .vocab-pt {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        .audio-btn-round {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-left: 10px;
+            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+        }
+        
+        .audio-btn-round:active { background-color: #2980b9; }
+
+        /* --- GABARITO E EXERCÍCIOS --- */
+        .fill-in-blank {
+            display: inline-block;
+            min-width: 60px;
+            border-bottom: 2px solid #3498db;
+            text-align: center;
+            color: #3498db;
+            font-weight: bold;
+            padding: 0 5px;
+        }
+
+        details.gabarito {
+            margin-top: 20px;
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        details.gabarito summary {
+            font-weight: bold;
+            cursor: pointer;
+            color: #2c3e50;
+            padding: 10px;
+            list-style: none;
+        }
+        
+        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito[open] summary::after { content: " 👆"; }
+
+        .gabarito-content {
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            color: #555;
+        }
+
+        .quiz-options {
+            list-style-type: lower-alpha;
+            padding-left: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Botão Navegação Topo -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+
+        <h1>Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to" <span class="emoji-large">🔄⏳👍</span><br><span style="font-size: 0.8em; font-weight: normal;">(Past Customs and Adaptation – "Used to", "Be used to", "Get used to")</span></h1>
+
+        <div class="theme-intro">
+            <p>Bem-vindo(a) à Aula 37! <span class="emoji-small">✨</span></p>
+            <p>Nesta aula, vamos aprender três estruturas muito úteis para falar sobre o passado e o presente em relação a hábitos e costumes: <strong>"used to", "be used to"</strong> e <strong>"get used to"</strong>. Nosso tema será <strong>Mudanças de hábitos, nostalgia, adaptação a novas culturas ou situações de vida</strong>. Prepare-se para falar sobre como as coisas eram e como nos adaptamos a elas! <span class="emoji-small">🕰️🌍✈️</span></p>
+        </div>
+
+        <h2>37. Falando Sobre Hábitos e Adaptação</h2>
+
+        <section id="used-to-past-habits">
+            <h3>37.1 Hábitos Passados que Não Continuam: "Used to"</h3>
+            <p><strong>"Used to"</strong> é usado para falar sobre hábitos ou situações que eram verdadeiros no passado, mas <strong>não são mais verdadeiros no presente</strong>.</p>
+            <p><strong>Estrutura:</strong> Sujeito + used to + Verbo (forma base).</p>
+            <p><strong>Negativa:</strong> didn't use to + Verbo (forma base).</p>
+            <p><strong>Interrogativa:</strong> Did + Sujeito + use to + Verbo (forma base)?</p>
+        </section>
+
+        <section id="be-get-used-to">
+             <h3>37.2 Estar Acostumado e Acostumar-se: "Be used to" e "Get used to"</h3>
+             <p><strong>"Be used to"</strong> significa que algo é normal ou familiar para você. <strong>"Get used to"</strong> descreve o processo de se tornar familiar com algo novo.</p>
+             <p><strong>Estrutura:</strong> Sujeito + be/get + used to + <strong>Substantivo ou Gerúndio (-ing)</strong>.</p>
+        </section>
+
+        <section id="used-to-practice-tables">
+            <h3>37.3 Prática: Comparando e Usando as Três Estruturas</h3>
+            <p>Vamos ver 30 exemplos para entender as diferenças e os usos de cada estrutura.</p>
+            
+            <div class="table-responsive-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th style="width: 45%;">Frase em Inglês</th>
+                            <th>Detalhes (IPA / Tradução)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Used to -->
+                        <tr>
+                            <td>I <span class="example-word">used to live</span> in a small town. <button class="audio-btn-inline" onclick="playAudio('I used to live in a small town.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ juːst tə lɪv.../</span><br><span class="character-portuguese-phonetics">(ái iúust tã lêv...)</span><span class="details-translation">Eu costumava morar em uma cidade pequena. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">used to play</span> the piano, but now she prefers the guitar. <button class="audio-btn-inline" onclick="playAudio('She used to play the piano, but now she prefers the guitar.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː juːst tə pleɪ.../</span><br><span class="character-portuguese-phonetics">(xíi iúust tã plêi...)</span><span class="details-translation">Ela costumava tocar piano, mas agora prefere o violão. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>They <span class="example-word">didn't use to like</span> seafood, but now they love it. <button class="audio-btn-inline" onclick="playAudio('They didn\'t use to like seafood, but now they love it.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ˈdɪdnt juːs tə laɪk.../</span><br><span class="character-portuguese-phonetics">(dhêi dê-dãnt iúus tã láik...)</span><span class="details-translation">Eles não costumavam gostar de frutos do mar, mas agora adoram. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Did you use to watch</span> cartoons as a kid? <button class="audio-btn-inline" onclick="playAudio('Did you use to watch cartoons as a kid?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/dɪd juː juːs tə wɑːtʃ.../</span><br><span class="character-portuguese-phonetics">(dêd iúu iúus tã uótch...)</span><span class="details-translation">Você costumava assistir desenhos quando era criança? (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>He <span class="example-word">used to have</span> long hair, but he cut it. <button class="audio-btn-inline" onclick="playAudio('He used to have long hair, but he cut it.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiː juːst tə hæv.../</span><br><span class="character-portuguese-phonetics">(ríi iúust tã rév...)</span><span class="details-translation">Ele costumava ter cabelo comprido, mas cortou. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>This building <span class="example-word">used to be</span> a library. <button class="audio-btn-inline" onclick="playAudio('This building used to be a library.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðɪs ˈbɪldɪŋ juːst tə biː.../</span><br><span class="character-portuguese-phonetics">(dhês bêl-din iúust tã bíi...)</span><span class="details-translation">Este prédio costumava ser uma biblioteca. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>We <span class="example-word">didn't use to</span> worry about these things. <button class="audio-btn-inline" onclick="playAudio('We didn\'t use to worry about these things.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/wiː ˈdɪdnt juːs tə ˈwɜːri.../</span><br><span class="character-portuguese-phonetics">(uíi dê-dãnt iúus tã uã-ri...)</span><span class="details-translation">Nós não costumávamos nos preocupar com essas coisas. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="example-word">Did she use to</span> work with you? <button class="audio-btn-inline" onclick="playAudio('Did she use to work with you?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/dɪd ʃiː juːs tə wɜːrk.../</span><br><span class="character-portuguese-phonetics">(dêd xíi iúus tã uãrk...)</span><span class="details-translation">Ela costumava trabalhar com você? (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>I <span class="example-word">used to believe</span> in Santa Claus. <button class="audio-btn-inline" onclick="playAudio('I used to believe in Santa Claus.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ juːst tə bɪˈliːv.../</span><br><span class="character-portuguese-phonetics">(ái iúust tã bĩ-líiv...)</span><span class="details-translation">Eu costumava acreditar em Papai Noel. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>He <span class="example-word">didn't use to be</span> so shy. <button class="audio-btn-inline" onclick="playAudio('He didn\'t use to be so shy.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiː ˈdɪdnt juːs tə biː.../</span><br><span class="character-portuguese-phonetics">(ríi dê-dãnt iúus tã bíi...)</span><span class="details-translation">Ele não costumava ser tão tímido. (Used to)</span></td>
+                        </tr>
+                        <!-- Be used to -->
+                        <tr>
+                            <td>I <span class="example-word">am used to waking up</span> early. <button class="audio-btn-inline" onclick="playAudio('I am used to waking up early.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm juːst tə ˈweɪkɪŋ ʌp.../</span><br><span class="character-portuguese-phonetics">(ái ém iúust tã uêi-kin âp...)</span><span class="details-translation">Estou acostumado a acordar cedo. (Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">is used to</span> the cold weather. <button class="audio-btn-inline" onclick="playAudio('She is used to the cold weather.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ɪz juːst tə ðə koʊld ˈweðər/</span><br><span class="character-portuguese-phonetics">(xíi êz iúust tã dhã côuld ué-dhãr)</span><span class="details-translation">Ela está acostumada com o tempo frio. (Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>They <span class="example-word">are not used to working</span> on weekends. <button class="audio-btn-inline" onclick="playAudio('They are not used to working on weekends.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ɑːr nɑːt juːst tə ˈwɜːrkɪŋ.../</span><br><span class="character-portuguese-phonetics">(dhêi ár nót iúust tã uãr-kin...)</span><span class="details-translation">Eles não estão acostumados a trabalhar nos fins de semana. (Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>Are you <span class="example-word">used to</span> the spicy food here? <button class="audio-btn-inline" onclick="playAudio('Are you used to the spicy food here?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɑːr juː juːst tə ðə ˈspaɪsi fuːd.../</span><br><span class="character-portuguese-phonetics">(ár iúu iúust tã dhã spái-si fúud...)</span><span class="details-translation">Você está acostumado com a comida apimentada daqui? (Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>He <span class="example-word">is used to</span> the noise because he lives downtown. <button class="audio-btn-inline" onclick="playAudio('He is used to the noise because he lives downtown.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiː ɪz juːst tə ðə nɔɪz.../</span><br><span class="character-portuguese-phonetics">(ríi êz iúust tã dhã nóiz...)</span><span class="details-translation">Ele está acostumado com o barulho porque mora no centro. (Be used to)</span></td>
+                        </tr>
+                        <!-- Get used to -->
+                        <tr>
+                            <td>I am <span class="example-word">getting used to living</span> in a big city. <button class="audio-btn-inline" onclick="playAudio('I am getting used to living in a big city.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm ˈɡetɪŋ juːst tə ˈlɪvɪŋ.../</span><br><span class="character-portuguese-phonetics">(ái ém gué-rin iúust tã lê-vin...)</span><span class="details-translation">Estou me acostumando a morar em uma cidade grande. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>It took him a while to <span class="example-word">get used to</span> his new glasses. <button class="audio-btn-inline" onclick="playAudio('It took him a while to get used to his new glasses.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɪt tʊk hɪm ə waɪl tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(êt túk rêm ã uái-õl tã guét iúust tã...)</span><span class="details-translation">Levou um tempo para ele se acostumar com seus óculos novos. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>She will have to <span class="example-word">get used to</span> the different culture. <button class="audio-btn-inline" onclick="playAudio('She will have to get used to the different culture.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː wɪl hæv tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(xíi uêl rév tã guét iúust tã...)</span><span class="details-translation">Ela terá que se acostumar com a cultura diferente. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>How long did it take you to <span class="example-word">get used to</span> driving on the left? <button class="audio-btn-inline" onclick="playAudio('How long did it take you to get used to driving on the left?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ dɪd ɪt teɪk juː tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ráu lón dêd êt têik iúu tã guét iúust tã...)</span><span class="details-translation">Quanto tempo você levou para se acostumar a dirigir na esquerda? (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>I am finding it hard to <span class="example-word">get used to</span> my new schedule. <button class="audio-btn-inline" onclick="playAudio('I am finding it hard to get used to my new schedule.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm ˈfaɪndɪŋ ɪt hɑːrd tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ái ém fáin-din êt rárd tã guét iúust tã...)</span><span class="details-translation">Estou achando difícil me acostumar com meu novo horário. (Get used to)</span></td>
+                        </tr>
+                        <!-- Mistos -->
+                        <tr>
+                            <td>She <span class="example-word">is used to</span> the city now, but she <span class="example-word">used to live</span> on a farm. <button class="audio-btn-inline" onclick="playAudio('She is used to the city now, but she used to live on a farm.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/...ʃiː juːst tə lɪv.../</span><br><span class="character-portuguese-phonetics">(...xíi iúust tã lêv...)</span><span class="details-translation">Ela está acostumada com a cidade agora, mas costumava morar em uma fazenda. (Be used to / Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>I <span class="example-word">didn't use to</span> exercise, but now I <span class="example-word">am used to going</span> to the gym. <button class="audio-btn-inline" onclick="playAudio('I didn\'t use to exercise, but now I am used to going to the gym.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ ˈdɪdnt juːs tə ˈeksərsaɪz.../</span><br><span class="character-portuguese-phonetics">(ái dê-dãnt iúus tã ék-sãr-saiz...)</span><span class="details-translation">Eu não costumava me exercitar, mas agora estou acostumado a ir à academia. (Used to / Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>It's challenging to <span class="example-word">get used to</span> a new boss. <button class="audio-btn-inline" onclick="playAudio('It\'s challenging to get used to a new boss.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɪts ˈtʃæləndʒɪŋ tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(êts tché-lãn-djin tã guét iúust tã...)</span><span class="details-translation">É desafiador se acostumar com um novo chefe. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>My parents <span class="example-word">used to read</span> to me every night. <button class="audio-btn-inline" onclick="playAudio('My parents used to read to me every night.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/maɪ ˈperənts juːst tə riːd.../</span><br><span class="character-portuguese-phonetics">(mái pé-rãnts iúust tã ríid...)</span><span class="details-translation">Meus pais costumavam ler para mim todas as noites. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>He'll never <span class="example-word">get used to</span> the cold winters here. <button class="audio-btn-inline" onclick="playAudio('He\'ll never get used to the cold winters here.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/hiːl ˈnevər ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ríil né-võr guét iúust tã...)</span><span class="details-translation">Ele nunca vai se acostumar com os invernos frios daqui. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>Are you <span class="example-word">used to</span> the food in this country? <button class="audio-btn-inline" onclick="playAudio('Are you used to the food in this country?')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ɑːr juː juːst tə ðə fuːd.../</span><br><span class="character-portuguese-phonetics">(ár iúu iúust tã dhã fúud...)</span><span class="details-translation">Você está acostumado com a comida deste país? (Be used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>She <span class="example-word">didn't use to</span> be so confident. <button class="audio-btn-inline" onclick="playAudio('She didn\'t use to be so confident.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ˈdɪdnt juːs tə biː.../</span><br><span class="character-portuguese-phonetics">(xíi dê-dãnt iúus tã bíi...)</span><span class="details-translation">Ela não costumava ser tão confiante. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>After a few months, I finally <span class="example-word">got used to</span> the local accent. <button class="audio-btn-inline" onclick="playAudio('After a few months, I finally got used to the local accent.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ˈæftər ə fjuː mʌnθs.../</span><br><span class="character-portuguese-phonetics">(éf-tãr ã fiúu mânths...)</span><span class="details-translation">Depois de alguns meses, eu finalmente me acostumei com o sotaque local. (Get used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>This neighborhood <span class="example-word">used to be</span> much quieter. <button class="audio-btn-inline" onclick="playAudio('This neighborhood used to be much quieter.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/ðɪs ˈneɪbərhʊd juːst tə biː.../</span><br><span class="character-portuguese-phonetics">(dhês nêi-bãr-rúd iúust tã bíi...)</span><span class="details-translation">Este bairro costumava ser muito mais silencioso. (Used to)</span></td>
+                        </tr>
+                        <tr>
+                            <td>I think I will never <span class="example-word">get used to</span> this traffic. <button class="audio-btn-inline" onclick="playAudio('I think I will never get used to this traffic.')">🔊</button></td>
+                            <td class="details-cell"><span class="ipa-symbol">/aɪ θɪŋk aɪ wɪl ˈnevər ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ái thênk ái uêl né-võr guét iúust tã...)</span><span class="details-translation">Acho que nunca vou me acostumar com este trânsito. (Get used to)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="vocabulario">
+            <h3>Vocabulário da Aula: Hábitos, Costumes e Adaptação 📚</h3>
+            <p>Palavras de nível intermediário para falar sobre mudanças e rotinas.</p>
+            <div class="vocab-grid">
+                <!-- Row 1 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Habit</span><span class="vocab-ipa">/ˈhæbɪt/</span><span class="vocab-pt">HÁBITO</span></div><button class="audio-btn-round" onclick="playAudio('Habit')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Custom</span><span class="vocab-ipa">/ˈkʌstəm/</span><span class="vocab-pt">COSTUME</span></div><button class="audio-btn-round" onclick="playAudio('Custom')">🔊</button></div>
+                <!-- Row 2 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Routine</span><span class="vocab-ipa">/ruːˈtiːn/</span><span class="vocab-pt">ROTINA</span></div><button class="audio-btn-round" onclick="playAudio('Routine')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Adaptation</span><span class="vocab-ipa">/ˌædæpˈteɪʃn/</span><span class="vocab-pt">ADAPTAÇÃO</span></div><button class="audio-btn-round" onclick="playAudio('Adaptation')">🔊</button></div>
+                <!-- Row 3 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To adapt</span><span class="vocab-ipa">/tu əˈdæpt/</span><span class="vocab-pt">ADAPTAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To adapt')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To adjust</span><span class="vocab-ipa">/tu əˈdʒʌst/</span><span class="vocab-pt">AJUSTAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To adjust')">🔊</button></div>
+                <!-- Row 4 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Familiar</span><span class="vocab-ipa">/fəˈmɪliər/</span><span class="vocab-pt">FAMILIAR</span></div><button class="audio-btn-round" onclick="playAudio('Familiar')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Unfamiliar</span><span class="vocab-ipa">/ˌʌnfəˈmɪliər/</span><span class="vocab-pt">NÃO FAMILIAR</span></div><button class="audio-btn-round" onclick="playAudio('Unfamiliar')">🔊</button></div>
+                <!-- Row 5 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Nostalgia</span><span class="vocab-ipa">/nəˈstældʒə/</span><span class="vocab-pt">NOSTALGIA</span></div><button class="audio-btn-round" onclick="playAudio('Nostalgia')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Memory</span><span class="vocab-ipa">/ˈmeməri/</span><span class="vocab-pt">LEMBRANÇA</span></div><button class="audio-btn-round" onclick="playAudio('Memory')">🔊</button></div>
+                <!-- Row 6 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Change</span><span class="vocab-ipa">/tʃeɪndʒ/</span><span class="vocab-pt">MUDANÇA</span></div><button class="audio-btn-round" onclick="playAudio('Change')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Transition</span><span class="vocab-ipa">/trænˈzɪʃn/</span><span class="vocab-pt">TRANSIÇÃO</span></div><button class="audio-btn-round" onclick="playAudio('Transition')">🔊</button></div>
+                <!-- Row 7 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Comfortable</span><span class="vocab-ipa">/ˈkʌmfərtəbl/</span><span class="vocab-pt">CONFORTÁVEL</span></div><button class="audio-btn-round" onclick="playAudio('Comfortable')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Uncomfortable</span><span class="vocab-ipa">/ʌnˈkʌmfərtəbl/</span><span class="vocab-pt">DESCONFORTÁVEL</span></div><button class="audio-btn-round" onclick="playAudio('Uncomfortable')">🔊</button></div>
+                <!-- Row 8 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Normal / Usual</span><span class="vocab-ipa">/ˈnɔːrml/ /ˈjuːʒuəl/</span><span class="vocab-pt">NORMAL</span></div><button class="audio-btn-round" onclick="playAudio('Normal. Usual')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Strange / Weird</span><span class="vocab-ipa">/streɪndʒ/ /wɪrd/</span><span class="vocab-pt">ESTRANHO</span></div><button class="audio-btn-round" onclick="playAudio('Strange. Weird')">🔊</button></div>
+                <!-- Row 9 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Environment</span><span class="vocab-ipa">/ɪnˈvaɪrənmənt/</span><span class="vocab-pt">AMBIENTE</span></div><button class="audio-btn-round" onclick="playAudio('Environment')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Surroundings</span><span class="vocab-ipa">/səˈraʊndɪŋz/</span><span class="vocab-pt">ARREDORES</span></div><button class="audio-btn-round" onclick="playAudio('Surroundings')">🔊</button></div>
+                <!-- Row 10 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Lifestyle</span><span class="vocab-ipa">/ˈlaɪfstaɪl/</span><span class="vocab-pt">ESTILO DE VIDA</span></div><button class="audio-btn-round" onclick="playAudio('Lifestyle')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Circumstance</span><span class="vocab-ipa">/ˈsɜːrkəmstæns/</span><span class="vocab-pt">CIRCUNSTÂNCIA</span></div><button class="audio-btn-round" onclick="playAudio('Circumstance')">🔊</button></div>
+                <!-- Row 11 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To cope with</span><span class="vocab-ipa">/tu koʊp wɪð/</span><span class="vocab-pt">LIDAR COM</span></div><button class="audio-btn-round" onclick="playAudio('To cope with')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To overcome</span><span class="vocab-ipa">/tu ˌoʊvərˈkʌm/</span><span class="vocab-pt">SUPERAR</span></div><button class="audio-btn-round" onclick="playAudio('To overcome')">🔊</button></div>
+                <!-- Row 12 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Accustomed</span><span class="vocab-ipa">/əˈkʌstəmd/</span><span class="vocab-pt">ACOSTUMADO</span></div><button class="audio-btn-round" onclick="playAudio('Accustomed')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To familiarize</span><span class="vocab-ipa">/tu fəˈmɪliəraɪz/</span><span class="vocab-pt">FAMILIARIZAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To familiarize')">🔊</button></div>
+                <!-- Row 13 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Previously</span><span class="vocab-ipa">/ˈpriːviəsli/</span><span class="vocab-pt">ANTERIORMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Previously')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Currently / Nowadays</span><span class="vocab-ipa">/ˈkɜːrəntli/ /ˈnaʊədeɪz/</span><span class="vocab-pt">ATUALMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Currently. Nowadays')">🔊</button></div>
+                <!-- Row 14 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Daily routine</span><span class="vocab-ipa">/ˈdeɪli ruːˈtiːn/</span><span class="vocab-pt">ROTINA DIÁRIA</span></div><button class="audio-btn-round" onclick="playAudio('Daily routine')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Comfort zone</span><span class="vocab-ipa">/ˈkʌmfərt zoʊn/</span><span class="vocab-pt">ZONA DE CONFORTO</span></div><button class="audio-btn-round" onclick="playAudio('Comfort zone')">🔊</button></div>
+                <!-- Row 15 -->
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To settle in</span><span class="vocab-ipa">/tu ˈsetl ɪn/</span><span class="vocab-pt">ASSENTAR-SE / ACOMODAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To settle in')">🔊</button></div>
+                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To fit in</span><span class="vocab-ipa">/tu fɪt ɪn/</span><span class="vocab-pt">ENCAIXAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To fit in')">🔊</button></div>
+            </div>
+        </section>
+
+        <section id="tarefa-extra" class="extra-task">
+            <h3>Tarefa Extra ✍️</h3>
+            <h4>Translate the Text</h4>
+            <p>Read the text below about someone's life changes. Pay close attention to the use of "used to," "be used to," and "get used to." Then, try to translate it into Portuguese.</p>
+            <p>
+                When I was younger, I <span class="example-word">used to live</span> in a very small, quiet town. I <span class="example-word">used to know</span> all my neighbors, and I <span class="example-word">didn't use to lock</span> my doors. Life was simple. I was completely <span class="example-word">used to</span> the peace and quiet. In fact, I couldn't imagine living anywhere else.
+                <br><br>
+                Then, I got a job offer in a huge city. At first, it was a major shock. I had to <span class="example-word">get used to</span> the constant noise of traffic. I <span class="example-word">wasn't used to</span> so many people everywhere. For the first few months, I really missed my old life. I told my friends, "I'll never <span class="example-word">get used to living</span> here!"
+                <br><br>
+                Slowly, however, things started to change. I started <span class="example-word">getting used to</span> the fast pace of the city. I found a small coffee shop where the barista remembered my order, which helped me feel more at home. After about a year, I realized I <span class="example-word">was</span> finally <span class="example-word">used to</span> my new environment. I even started to enjoy the energy and the endless opportunities.
+                <br><br>
+                Now, I've lived in the city for five years. I <span class="example-word">am</span> completely <span class="example-word">used to</span> the crowds and the noise. In fact, when I visit my old town, it feels too quiet! It's funny how we can <span class="example-word">get used to</span> almost anything. I still feel nostalgic when I remember how things <span class="example-word">used to be</span>, but I wouldn't change my life now. I am happy with the person I have become through this process of adaptation.
+            </p>
+            <hr>
+            <h4>Quiz</h4>
+            <p>What did the person have to get used to when they first moved to the city?</p>
+            <ol class="quiz-options">
+                <li>The quiet streets.</li>
+                <li>Knowing all their neighbors.</li>
+                <li>The constant noise of traffic.</li>
+                <li>Locking their doors.</li>
+                <li>The taste of the local coffee.</li>
+            </ol>
+            <details class="gabarito">
+                <summary>Ver Resposta do Quiz</summary>
+                <div class="gabarito-content">
+                    Resposta Correta: <strong>c) The constant noise of traffic.</strong>
+                </div>
+            </details>
+        </section>
+
+        <section id="exercicios-finais">
+            <h3>Exercícios Práticos Finais 📝</h3>
+            <div class="secao-exercicios">
+                <h4>Parte 1: Escolha a Estrutura Correta</h4>
+                <p>Complete as frases com "used to", "am/is/are used to" ou "get used to" (conjugado se necessário) + a forma correta do verbo/substantivo.</p>
+                <ol class="exercise-list">
+                    <li>When I lived in Japan, I had to <span class="fill-in-blank"></span> (eat) with chopsticks.</li>
+                    <li>She <span class="fill-in-blank"></span> (live) in a small village, but now she lives in the capital.</li>
+                    <li>I <span class="fill-in-blank"></span> (the noise) now, but it was difficult at first.</li>
+                </ol>
+            </div>
+            <details class="gabarito">
+                <summary>Ver Gabarito dos Exercícios</summary>
+                <div class="gabarito-content">
+                    <p><strong>Parte 1:</strong> 1. get used to eating, 2. used to live, 3. am used to the noise.</p>
+                </div>
+            </details>
+        </section>
+
+        <section id="conclusao">
+            <h3>Conclusão 🥳</h3>
+            <p>Parabéns por concluir a Aula 37! Você aprendeu as diferenças e os usos de "used to", "be used to" e "get used to". Essas estruturas são fundamentais para falar sobre hábitos passados, coisas com as quais estamos acostumados e o processo de adaptação a novas situações.</p>
+            <p>Na Aula 38: "Desvendando Palavras Parecidas e Falsos Amigos", vamos explorar algumas palavras que podem causar confusão. Até lá!</p>
+        </section>
+
+        <!-- Botão Navegação Rodapé -->
+        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    </div>
+
+    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
+    <script>
+        let voices = [];
+        
+        function loadVoices() {
+            voices = window.speechSynthesis.getVoices();
+        }
+
+        loadVoices();
+
+        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = loadVoices;
+        }
+
+        function playAudio(text) {
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'en-US'; // Define idioma base
+                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
+
+                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
+
+                // Estratégia de seleção de voz para evitar "sotaque do sistema"
+                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
+                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
+                // 3. Tenta qualquer voz 'en-US'
+                // 4. Tenta qualquer voz que comece com 'en'
+                
+                let targetVoice = voices.find(voice => 
+                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
+                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
+                );
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang === 'en-US');
+                }
+
+                if (!targetVoice) {
+                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
+                }
+
+                if (targetVoice) {
+                    utterance.voice = targetVoice;
+                    // Força o idioma da voz encontrada para garantir
+                    utterance.lang = targetVoice.lang; 
+                }
+
+                window.speechSynthesis.speak(utterance);
+            } else {
+                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+            }
+        }
+    </script>
+</body>
+</html>
