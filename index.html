@@ -3,616 +3,2295 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to"</title>
+    <title>Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to" | Método IPA</title>
+
+    <!-- Fontes do Google -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
     <style>
-        /* --- RESET E BASE --- */
-        * { box-sizing: border-box; }
+        /* --- VARIÁVEIS E BASE --- */
+        :root {
+            --navy: #20344b;
+            --blue: #2980b9;
+            --teal: #16a085;
+            --purple: #8e44ad;
+            --amber: #d35400;
+            --gold-bg: #fffbeb;
+            --gold-border: #f59e0b;
+            --ink: #243140;
+            --muted: #64748b;
+            --line: #e2e8f0;
+            --bg: #edf2f7;
+            --paper: #ffffff;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Travamento real de rolagem durante a escrita/desenho no celular e tablet */
+        html.drawing-locked,
+        body.drawing-locked {
+            overflow: hidden !important;
+            overscroll-behavior: none !important;
+            touch-action: none !important;
+        }
+
         body {
             font-family: 'Inter', sans-serif;
             line-height: 1.6;
-            margin: 0;
-            padding: 0;
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--bg);
+            color: var(--ink);
             -webkit-font-smoothing: antialiased;
+            padding: 20px 10px 120px 10px;
         }
 
         .container {
-            max-width: 800px;
+            position: relative;
+            max-width: 1060px;
             margin: 0 auto;
-            background: #fff;
-            padding: 20px 15px;
-            min-height: 100vh;
-            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+            background: var(--paper);
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 5px 24px rgba(32, 52, 75, 0.09);
+            overflow: visible;
+        }
+
+        /* --- CAMADA VETORIAL DE DESENHO (CANETA / FORMAS / CARIMBOS SOBRE O LIVRO) --- */
+        #drawLayer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 40;
+            pointer-events: none;
+            overflow: visible;
+            border-radius: 14px;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+        #drawLayer.active-pen {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        #drawLayer.active-stamp {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: copy;
+        }
+
+        #drawLayer.active-eraser {
+            pointer-events: auto;
+            touch-action: none;
+            cursor: cell;
+        }
+
+        #drawLayer.hidden-strokes {
+            opacity: 0;
+        }
+
+        .stroke-highlighter {
+            mix-blend-mode: multiply;
         }
 
         /* --- TIPOGRAFIA --- */
         h1 {
-            color: #2c3e50;
+            color: var(--navy);
             text-align: center;
-            font-size: 1.5rem;
-            margin-bottom: 25px;
+            font-size: 1.85rem;
+            margin-bottom: 18px;
             padding-bottom: 15px;
-            border-bottom: 3px solid #3498db;
+            border-bottom: 3px solid var(--blue);
             line-height: 1.3;
         }
-        
-        h2, h3, h4 { color: #2c3e50; margin-top: 25px; }
-        h3 { color: #34495e; font-size: 1.25rem; border-left: 4px solid #3498db; padding-left: 10px; }
-        h4 { color: #c0392b; font-size: 1.1rem; margin-bottom: 10px; }
-        
-        p, li { font-size: 1rem; margin-bottom: 10px; }
-        
-        .emoji-large { font-size: 1.5rem; }
-        .emoji-small { font-size: 1.2rem; }
 
-        /* --- DESTAQUES E CAIXAS --- */
-        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
-            padding: 15px;
-            margin: 15px 0;
-            border-radius: 8px;
-            border-left: 5px solid transparent;
+        .subtitle {
+            display: block;
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--muted);
+            margin-top: 6px;
         }
 
-        .theme-intro { background-color: #eaf2f8; border-left-color: #3498db; }
-        .nota-gramatical { background-color: #ecf0f1; border-left-color: #f39c12; }
-        .nota-dica { background-color: #e8f6f3; border-left-color: #16a085; }
-        .extra-task { background-color: #f5eef8; border-left-color: #9b59b6; }
-        .secao-exercicios { background-color: #fff8e1; border-left-color: #f39c12; }
+        h2 {
+            color: var(--navy);
+            margin-top: 36px;
+            margin-bottom: 14px;
+            font-size: 1.45rem;
+            border-bottom: 2px solid #ebf5fb;
+            padding-bottom: 8px;
+            page-break-after: avoid;
+        }
 
-        .example-word { color: #2980b9; font-weight: 700; }
-        
-        /* --- ESTILOS DE IPA E PRONÚNCIA --- */
+        h3 {
+            color: #1f618d;
+            font-size: 1.22rem;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            border-left: 4px solid var(--blue);
+            padding-left: 12px;
+            page-break-after: avoid;
+        }
+
+        h4 {
+            color: #c0392b;
+            font-size: 1.05rem;
+            margin: 16px 0 10px 0;
+        }
+
+        p, li { font-size: 0.98rem; margin-bottom: 10px; color: #374151; }
+        ul, ol { padding-left: 22px; margin-bottom: 14px; }
+
+        .emoji-large { font-size: 1.35rem; }
+        .emoji-small { font-size: 1.15rem; }
+
+        /* --- BARRAS DE AÇÃO (TOPO, FERRAMENTAS E RODAPÉ) --- */
+        .top-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+            position: relative;
+            z-index: 45;
+        }
+
+        .nav-btn, .pdf-btn {
+            flex: 1;
+            min-width: 220px;
+            border: none;
+            border-radius: 8px;
+            padding: 13px 16px;
+            font-weight: 700;
+            font-size: 0.96rem;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-btn:hover, .pdf-btn:hover { opacity: 0.92; }
+        .nav-btn:active, .pdf-btn:active { transform: scale(0.99); }
+        .nav-btn { background-color: var(--navy); color: #fff; }
+        .pdf-btn { background-color: var(--teal); color: #fff; }
+
+        .notes-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin: 16px 0 22px 0;
+            position: relative;
+            z-index: 45;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        .notes-toolbar-status {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--navy);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-right: auto;
+        }
+
+        .toolbar-btn {
+            border: 1px solid #cbd5e1;
+            background: #fff;
+            color: var(--navy);
+            border-radius: 7px;
+            padding: 7px 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .toolbar-btn:hover { background: #ebf5fb; border-color: var(--blue); color: var(--blue); }
+        .toolbar-btn.danger:hover { background: #fef2f2; border-color: #ef4444; color: #dc2626; }
+        .toolbar-btn.pen-cta {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border-color: #1d4ed8;
+        }
+        .toolbar-btn.pen-cta:hover { background: #1e40af; color: #fff; }
+
+        /* --- BALÃO FLUTUANTE INTELIGENTE (ACIONA CANETA + TRAVA TELA / DESTRAVA TELA) --- */
+        .pen-fab {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 120;
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            padding: 13px 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.94rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.42);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: transform 0.15s, background 0.2s, top 0.2s, bottom 0.2s;
+            touch-action: manipulation;
+        }
+        .pen-fab:hover { transform: translateY(-2px); }
+
+        .pen-fab.is-locked-mode {
+            top: 14px;
+            bottom: auto;
+            right: 14px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.48);
+            border-color: #a7f3d0;
+            animation: gentlePulse 2.2s infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45); }
+            50% { box-shadow: 0 6px 28px rgba(16, 185, 129, 0.78); }
+        }
+
+        /* --- PAINEL FLUTUANTE DE FERRAMENTAS (CANETA, FORMAS E CARIMBOS) --- */
+        .pen-dock {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 110;
+            background: rgba(15, 23, 42, 0.96);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.38);
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+            width: min(97vw, 860px);
+            backdrop-filter: blur(10px);
+            touch-action: manipulation;
+        }
+        .pen-dock.open { display: flex; }
+
+        .pen-dock-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .pen-mode-banner {
+            font-size: 0.78rem;
+            color: #fde68a;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        .dock-btn {
+            border: 1px solid rgba(255,255,255,0.2);
+            background: rgba(255,255,255,0.09);
+            color: #f8fafc;
+            border-radius: 8px;
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .dock-btn:hover { background: rgba(255,255,255,0.2); }
+        .dock-btn.active {
+            background: #2563eb;
+            border-color: #60a5fa;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(96, 165, 250, 0.38);
+        }
+        .dock-btn.active-hl {
+            background: #ca8a04;
+            border-color: #fde047;
+            color: #fff;
+        }
+        .dock-btn.active-shape {
+            background: #7c3aed;
+            border-color: #c4b5fd;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(196, 181, 253, 0.35);
+        }
+        .dock-btn.active-stamp {
+            background: #0d9488;
+            border-color: #5eead4;
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35);
+        }
+        .dock-btn.active-er {
+            background: #dc2626;
+            border-color: #fca5a5;
+            color: #fff;
+        }
+        .dock-btn.exit-btn {
+            background: #10b981;
+            border-color: #6ee7b7;
+            color: #052e16;
+        }
+        .dock-btn.exit-btn:hover { background: #34d399; }
+
+        .color-swatch {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            border: 2px solid rgba(255,255,255,0.45);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+        .color-swatch:hover { transform: scale(1.12); }
+        .color-swatch.selected {
+            border: 3px solid #fff;
+            transform: scale(1.18);
+            box-shadow: 0 0 0 2px #3b82f6;
+        }
+
+        .size-pill {
+            border: 1px solid rgba(255,255,255,0.22);
+            background: rgba(255,255,255,0.08);
+            color: #e2e8f0;
+            border-radius: 6px;
+            padding: 5px 8px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .size-pill.selected { background: #fff; color: #0f172a; }
+
+        .dock-divider {
+            width: 1px;
+            height: 22px;
+            background: rgba(255,255,255,0.2);
+            margin: 0 2px;
+        }
+
+        /* CONFIRMAÇÃO INLINE (SEM ALERT/CONFIRM) */
+        .inline-confirm {
+            display: none;
+            width: 100%;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 10px 14px;
+            margin-top: 6px;
+            font-size: 0.88rem;
+            color: #991b1b;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .inline-confirm.show { display: flex; }
+        .confirm-yes {
+            background: #dc2626;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+        .confirm-no {
+            background: #fff;
+            color: #374151;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 6px 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.83rem;
+        }
+
+        .toast-banner {
+            display: none;
+            background: #e8f8f5;
+            border: 1px solid #a3e4d7;
+            color: #0e6251;
+            padding: 9px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin: 10px 0;
+            text-align: center;
+            position: relative;
+            z-index: 45;
+        }
+        .toast-banner.show { display: block; }
+
+        /* --- CAIXAS DE DESTAQUE --- */
+        .theme-intro, .nota-gramatical, .nota-dica, .secao-exercicios, .extra-task {
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid transparent;
+            page-break-inside: avoid;
+        }
+
+        .theme-intro { background-color: #ebf5fb; border-left-color: var(--blue); }
+        .nota-gramatical { background-color: #fef9e7; border-left-color: #f39c12; }
+        .nota-dica { background-color: #e8f8f5; border-left-color: var(--teal); }
+        .extra-task { background-color: #f5eef8; border-left-color: var(--purple); }
+        .secao-exercicios { background-color: #fff8eb; border-left-color: var(--amber); }
+
+        .example-word {
+            color: var(--blue);
+            font-weight: 700;
+            background: #eaf4fc;
+            padding: 1px 5px;
+            border-radius: 4px;
+        }
+
+        .formula-pill {
+            display: inline-block;
+            background: #20344b;
+            color: #fef08a;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 6px 12px;
+            border-radius: 8px;
+            margin: 6px 0 10px 0;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 12px;
+            margin: 14px 0 18px 0;
+        }
+
+        .role-card {
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-top: 4px solid var(--blue);
+            border-radius: 10px;
+            padding: 14px 16px;
+            page-break-inside: avoid;
+        }
+        .role-card.teal { border-top-color: var(--teal); }
+        .role-card.purple { border-top-color: var(--purple); }
+
+        .role-badge {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 12px;
+            margin-bottom: 6px;
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .role-card.teal .role-badge { background: #ccfbf1; color: #0f766e; }
+        .role-card.purple .role-badge { background: #f3e8ff; color: #6b21a8; }
+
+        .mini-example {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin-top: 8px;
+        }
+
+        .type-pill {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            padding: 2px 7px;
+            border-radius: 6px;
+            margin-bottom: 5px;
+            background: #e2e8f0;
+            color: #334155;
+        }
+        .type-pill.usedto { background: #dbeafe; color: #1e40af; }
+        .type-pill.beused { background: #ccfbf1; color: #0f766e; }
+        .type-pill.getused { background: #f3e8ff; color: #6b21a8; }
+        .type-pill.mixed { background: #fef3c7; color: #92400e; }
+
+        /* --- BLOCO DE OBSERVAÇÕES DO ALUNO (AUTO-SAVE) --- */
+        .obs-box {
+            margin: 18px 0 28px 0;
+            background: var(--gold-bg);
+            border: 1px solid #fde68a;
+            border-left: 5px solid var(--gold-border);
+            border-radius: 10px;
+            padding: 14px 16px;
+            page-break-inside: avoid;
+        }
+
+        .obs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .obs-title {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: #92400e;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .obs-save-badge {
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: #0f766e;
+            background: #ccfbf1;
+            padding: 2px 8px;
+            border-radius: 12px;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+        .obs-save-badge.visible { opacity: 1; }
+
+        .obs-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            padding: 10px 12px;
+            border: 1px solid #fcd34d;
+            border-radius: 8px;
+            background: #ffffff;
+            color: #1f2937;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.93rem;
+            line-height: 1.5;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .obs-textarea:focus {
+            outline: none;
+            border-color: #d97706;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+        }
+
+        .obs-textarea::placeholder { color: #9ca3af; font-style: italic; }
+
+        .obs-print-mirror {
+            display: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 9.2pt;
+            color: #1f2937;
+            background: #ffffff;
+            border: 1px dashed #d97706;
+            border-radius: 6px;
+            padding: 8px 10px;
+            line-height: 1.45;
+        }
+
+        /* --- IPA, FONÉTICA E BOTÕES DE ÁUDIO --- */
         code, .ipa-symbol {
             font-family: 'Roboto Mono', monospace;
-            background-color: #f1f1f1;
-            padding: 2px 4px;
+            background-color: #f1f5f9;
+            padding: 2px 6px;
             border-radius: 4px;
-            color: #e74c3c;
-            font-size: 0.9em;
+            color: #c0392b;
+            font-size: 0.85rem;
+            display: inline-block;
         }
-        
+
         .character-portuguese-phonetics {
             display: block;
-            color: #27ae60;
+            color: #15803d;
             font-style: italic;
-            font-size: 0.85em;
-            margin-top: 2px;
+            font-weight: 600;
+            font-size: 0.86rem;
+            margin-top: 3px;
         }
 
-        /* --- BOTÃO DE NAVEGAÇÃO --- */
-        .nav-btn {
-            display: block;
-            width: 100%;
-            background-color: #34495e;
-            color: white;
-            text-align: center;
-            padding: 12px;
-            margin: 10px 0;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: bold;
-            border: none;
+        .audio-btn-inline {
+            background: #eef6fc;
+            border: 1px solid #cce3f6;
+            border-radius: 50%;
             cursor: pointer;
-            transition: background-color 0.3s;
+            font-size: 0.96rem;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            margin-left: 6px;
+            transition: transform 0.1s, background-color 0.2s;
         }
-        .nav-btn:hover { background-color: #2c3e50; }
+        .audio-btn-inline:hover { background: var(--blue); color: #fff; }
+        .audio-btn-inline:active { transform: scale(0.9); }
 
-        /* --- TABELAS OTIMIZADAS PARA MOBILE --- */
+        .audio-btn-pill {
+            background: #ebf5fb;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
+            border-radius: 8px;
+            padding: 6px 12px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.15s;
+        }
+        .audio-btn-pill:hover { background: var(--blue); color: #fff; }
+        .audio-btn-pill.stop { background: #dc2626; border-color: #dc2626; color: #fff; }
+
+        /* --- BARRA DE PESQUISA --- */
+        .search-box { margin: 14px 0 18px 0; }
+        .search-input {
+            width: 100%;
+            padding: 11px 15px;
+            font-size: 0.96rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Inter', sans-serif;
+            transition: border-color 0.2s;
+        }
+        .search-input:focus { outline: none; border-color: var(--blue); }
+
+        /* --- TABELAS --- */
         .table-responsive-wrapper {
             width: 100%;
             overflow-x: auto;
-            margin-bottom: 20px;
-            border-radius: 8px;
-            border: 1px solid #eee;
+            -webkit-overflow-scrolling: touch;
+            margin: 14px 0 22px 0;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.03);
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 100%; 
+            min-width: 640px;
         }
 
         th {
-            background-color: #34495e;
+            background-color: var(--navy);
             color: white;
-            padding: 10px;
-            font-size: 0.9rem;
+            padding: 12px 14px;
+            font-size: 0.88rem;
             text-align: left;
+            font-weight: 600;
         }
 
         td {
-            padding: 12px 10px;
-            border-bottom: 1px solid #eee;
+            padding: 13px 14px;
+            border-bottom: 1px solid #eef2f6;
             vertical-align: top;
+            font-size: 0.94rem;
         }
 
-        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:nth-child(even) { background-color: #fafcfe; }
+        tr:hover { background-color: #f0f7ff; }
 
-        .details-cell {
-            font-size: 0.9rem;
-            color: #555;
+        .num-badge {
+            display: inline-block;
+            background: var(--blue);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 2px 7px;
+            border-radius: 12px;
+            margin-right: 6px;
         }
+
+        .sentence-en {
+            font-weight: 600;
+            color: var(--navy);
+            font-size: 1rem;
+        }
+        .sentence-en b {
+            color: #1d4ed8;
+            background: #eff6ff;
+            padding: 0 4px;
+            border-radius: 4px;
+        }
+
         .details-translation {
             display: block;
-            margin-top: 6px;
-            padding-top: 6px;
-            border-top: 1px dashed #ddd;
-            color: #444;
-            font-weight: 500;
+            margin-top: 5px;
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 0.93rem;
         }
 
-        /* --- BOTÃO DE ÁUDIO GERAL --- */
-        .audio-btn-inline {
-            background: none;
-            border: none;
-            cursor: pointer;
-            font-size: 1.2rem;
-            vertical-align: middle;
-            margin-left: 5px;
-            padding: 0 5px;
-        }
-        
-        /* --- VOCABULÁRIO: GRID DE CARDS (Mobile First) --- */
+        /* --- GRID DE VOCABULÁRIO (30 CARDS) --- */
         .vocab-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 15px;
-            margin: 20px 0;
-        }
-
-        @media (min-width: 600px) {
-            .vocab-grid {
-                grid-template-columns: 1fr 1fr;
-            }
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 12px;
+            margin: 16px 0 20px 0;
         }
 
         .vocab-item {
-            background: white;
-            border: 1px solid #e0e0e0;
+            background: #fff;
+            border: 1px solid var(--line);
             border-radius: 10px;
-            padding: 15px;
+            padding: 13px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-            transition: transform 0.2s;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.15s, border-color 0.15s;
+            page-break-inside: avoid;
         }
-        
-        .vocab-item:active { transform: scale(0.98); background-color: #fdfdfd; }
+        .vocab-item:hover { border-color: var(--blue); transform: translateY(-1px); }
 
-        .vocab-text {
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        .vocab-en {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: #2c3e50;
-        }
-
-        .vocab-ipa {
-            font-family: 'Roboto Mono', monospace;
-            font-size: 0.85rem;
-            color: #e67e22;
-        }
-
-        .vocab-pt {
-            font-size: 0.8rem;
-            color: #7f8c8d;
-            text-transform: uppercase;
-            font-weight: 600;
-            letter-spacing: 0.5px;
-            margin-top: 2px;
-        }
+        .vocab-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .vocab-en { font-size: 1.04rem; font-weight: 700; color: var(--navy); }
+        .vocab-ipa { font-family: 'Roboto Mono', monospace; font-size: 0.79rem; color: #c0392b; }
+        .vocab-phon { font-size: 0.8rem; color: #15803d; font-style: italic; font-weight: 600; }
+        .vocab-pt { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; font-weight: 700; letter-spacing: 0.4px; margin-top: 2px; }
 
         .audio-btn-round {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background-color: #3498db;
-            color: white;
+            background-color: var(--blue);
+            color: #fff;
             border: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             cursor: pointer;
             flex-shrink: 0;
-            margin-left: 10px;
-            box-shadow: 0 2px 5px rgba(52, 152, 219, 0.3);
+            box-shadow: 0 2px 6px rgba(41, 128, 185, 0.25);
+            transition: background-color 0.2s, transform 0.1s;
         }
-        
-        .audio-btn-round:active { background-color: #2980b9; }
+        .audio-btn-round:hover { background-color: #1f618d; }
+        .audio-btn-round:active { transform: scale(0.93); }
 
-        /* --- GABARITO E EXERCÍCIOS --- */
-        .fill-in-blank {
-            display: inline-block;
-            min-width: 60px;
-            border-bottom: 2px solid #3498db;
-            text-align: center;
-            color: #3498db;
-            font-weight: bold;
-            padding: 0 5px;
+        /* --- HISTÓRIA E QUIZ INTERATIVO --- */
+        .story-card {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #e9d5ff;
+            margin: 14px 0 20px 0;
         }
+
+        .story-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #f3e8ff;
+        }
+
+        .quiz-container {
+            background: #fff;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 14px;
+            page-break-inside: avoid;
+        }
+
+        .quiz-question { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #eee; }
+        .quiz-question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 11px 14px;
+            margin: 7px 0;
+            border: 2px solid #e2e8f0;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'Inter', sans-serif;
+            color: var(--ink);
+        }
+        .quiz-btn:hover:not(:disabled) { border-color: var(--purple); background-color: #faf5ff; }
+        .quiz-btn.correct { background-color: #dcfce7; border-color: #16a34a; color: #14532d; font-weight: 700; }
+        .quiz-btn.incorrect { background-color: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+        .quiz-feedback {
+            margin-top: 8px;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            display: none;
+        }
+
+        /* --- EXERCÍCIOS INTERATIVOS --- */
+        .exercise-input {
+            border: none;
+            border-bottom: 2px solid var(--blue);
+            background: #ffffff;
+            padding: 3px 8px;
+            margin: 0 4px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #1d4ed8;
+            min-width: 175px;
+            border-radius: 4px 4px 0 0;
+        }
+        .exercise-input:focus { outline: none; background: #eff6ff; border-color: var(--teal); }
 
         details.gabarito {
-            margin-top: 20px;
-            background: #f8f9fa;
-            border: 1px solid #ddd;
+            margin-top: 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 10px;
+            overflow: hidden;
         }
-        
         details.gabarito summary {
-            font-weight: bold;
+            font-weight: 700;
             cursor: pointer;
-            color: #2c3e50;
-            padding: 10px;
+            color: var(--navy);
+            padding: 13px 16px;
             list-style: none;
+            background: #f1f5f9;
         }
-        
-        details.gabarito summary::after { content: " 👇"; }
+        details.gabarito summary::after { content: " 👇"; float: right; }
         details.gabarito[open] summary::after { content: " 👆"; }
-
         .gabarito-content {
-            padding: 15px;
-            border-top: 1px solid #ddd;
-            color: #555;
+            padding: 14px 16px;
+            border-top: 1px solid #cbd5e1;
+            background: #fff;
+            font-size: 0.92rem;
+        }
+        .gabarito-content p { margin-bottom: 8px; }
+
+        /* --- RESPONSIVIDADE MOBILE --- */
+        @media (max-width: 720px) {
+            body { padding: 10px 6px 140px 6px; }
+            .container { padding: 16px 14px; border-radius: 10px; }
+            h1 { font-size: 1.4rem; }
+            h2 { font-size: 1.25rem; }
+            h3 { font-size: 1.1rem; }
+            table { min-width: 100%; }
+            .sentence-table thead { display: none; }
+            .sentence-table tr {
+                display: block;
+                border-bottom: 2px solid #e2e8f0;
+                padding: 10px 0;
+            }
+            .sentence-table td {
+                display: block;
+                width: 100%;
+                border: none;
+                padding: 5px 10px;
+            }
+            .pen-fab { bottom: 14px; right: 14px; padding: 10px 15px; font-size: 0.85rem; }
+            .pen-dock { padding: 8px 8px; gap: 6px; }
+            .dock-btn { padding: 6px 8px; font-size: 0.74rem; }
         }
 
-        .quiz-options {
-            list-style-type: lower-alpha;
-            padding-left: 20px;
+        /* --- IMPRESSÃO A4 EM PDF (COM AS OBSERVAÇÕES, FORMAS E CARIMBOS!) --- */
+        @page { size: A4 portrait; margin: 10mm; }
+        @media print {
+            html, body { overflow: visible !important; background-color: #fff; padding: 0; font-size: 9.5pt; }
+            .container { box-shadow: none; max-width: 100%; padding: 0; border-radius: 0; }
+            .top-actions, .notes-toolbar, .pen-fab, .pen-dock, .audio-btn-inline, .audio-btn-round, .audio-btn-pill, .search-box, .obs-save-badge, .toast-banner {
+                display: none !important;
+            }
+            .obs-textarea { display: none !important; }
+            .obs-box.empty-note { display: none !important; }
+            .obs-box.has-note { display: block !important; background: #fffbeb !important; border: 1px solid #f59e0b !important; padding: 8px 10px; margin: 8px 0 14px 0; }
+            .obs-box.has-note .obs-print-mirror { display: block !important; }
+            .vocab-item, tr, .theme-intro, .nota-dica, .nota-gramatical, .extra-task, .secao-exercicios, .quiz-container, .role-card {
+                page-break-inside: avoid;
+            }
+            .vocab-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+            .vocab-item { padding: 7px 9px; }
+            * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
         }
     </style>
 </head>
 <body>
+    <!-- BALÃO FLUTUANTE INTELIGENTE: ATIVA A CANETA (TRAVANDO A TELA) / DESTRAVA A TELA -->
+    <button id="penFab" class="pen-fab" onclick="togglePenMode()" title="Ativar ou sair do modo de desenho (trava a tela para não rolar no celular/tablet)">
+        ✏️ Caneta / Formas
+    </button>
 
-    <div class="container">
-        <!-- Botão Navegação Topo -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+    <!-- PAINEL FLUTUANTE COMPLETO: CANETA, MARCA-TEXTO, FORMAS GEOMÉTRICAS E CARIMBOS -->
+    <div id="penDock" class="pen-dock" role="toolbar" aria-label="Ferramentas de desenho, formas e carimbos sobre a aula">
+        <div id="penModeBanner" class="pen-mode-banner">
+            🔒 Tela TRAVADA para desenhar — Sem rolagem acidental no celular/tablet! Clique em "🔓 Destravar Tela" (ou ESC) para voltar a rolar.
+        </div>
 
-        <h1>Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to" <span class="emoji-large">🔄⏳👍</span><br><span style="font-size: 0.8em; font-weight: normal;">(Past Customs and Adaptation – "Used to", "Be used to", "Get used to")</span></h1>
+        <!-- LINHA 1: ESCRITA, FORMAS GEOMÉTRICAS E CARIMBOS PRONTOS -->
+        <div class="pen-dock-row">
+            <button id="tool-pen" class="dock-btn active" onclick="setDrawTool('pen')" title="Desenho livre">✏️ Caneta</button>
+            <button id="tool-highlighter" class="dock-btn" onclick="setDrawTool('highlighter')" title="Marca-texto translúcido">🖍️ Grifar</button>
+            <span class="dock-divider"></span>
+            <button id="tool-rect" class="dock-btn" onclick="setDrawTool('rect')" title="Arraste para desenhar um retângulo">▭ Retângulo</button>
+            <button id="tool-ellipse" class="dock-btn" onclick="setDrawTool('ellipse')" title="Arraste para circular uma palavra ou frase">◯ Círculo</button>
+            <button id="tool-arrow" class="dock-btn" onclick="setDrawTool('arrow')" title="Arraste para apontar com uma seta fina">↗ Seta</button>
+            <span class="dock-divider"></span>
+            <button id="tool-stamp-question" class="dock-btn" onclick="setDrawTool('stamp-question')" title="Toque no texto para carimbar uma interrogação">❓</button>
+            <button id="tool-stamp-x" class="dock-btn" onclick="setDrawTool('stamp-x')" title="Toque no texto para carimbar um X">✖️</button>
+            <button id="tool-stamp-check" class="dock-btn" onclick="setDrawTool('stamp-check')" title="Toque no texto para carimbar um visto de correto">✔️</button>
+            <span class="dock-divider"></span>
+            <button id="tool-eraser" class="dock-btn" onclick="setDrawTool('eraser')" title="Toque ou arraste sobre qualquer desenho/forma para apagar">🧹 Borracha</button>
+        </div>
+
+        <!-- LINHA 2: CORES, ESPESSURA E AÇÕES -->
+        <div class="pen-dock-row">
+            <button class="color-swatch selected" data-color="#e11d48" style="background:#e11d48;" onclick="setDrawColor('#e11d48', this)" title="Vermelho"></button>
+            <button class="color-swatch" data-color="#2563eb" style="background:#2563eb;" onclick="setDrawColor('#2563eb', this)" title="Azul"></button>
+            <button class="color-swatch" data-color="#16a34a" style="background:#16a34a;" onclick="setDrawColor('#16a34a', this)" title="Verde"></button>
+            <button class="color-swatch" data-color="#facc15" style="background:#facc15;" onclick="setDrawColor('#facc15', this)" title="Amarelo"></button>
+            <button class="color-swatch" data-color="#9333ea" style="background:#9333ea;" onclick="setDrawColor('#9333ea', this)" title="Roxo"></button>
+            <button class="color-swatch" data-color="#1e293b" style="background:#1e293b;" onclick="setDrawColor('#1e293b', this)" title="Preto"></button>
+
+            <span class="dock-divider"></span>
+
+            <button class="size-pill" data-size="2.5" onclick="setPenSize(2.5, this)">Fina</button>
+            <button class="size-pill selected" data-size="4" onclick="setPenSize(4, this)">Média</button>
+            <button class="size-pill" data-size="7" onclick="setPenSize(7, this)">Grossa</button>
+
+            <span class="dock-divider"></span>
+
+            <button class="dock-btn" onclick="undoLastStroke()" title="Desfazer último traço ou forma">↩️ Desfazer</button>
+            <button id="toggleVisBtn" class="dock-btn" onclick="toggleDrawingsVisibility()">👁️ Ocultar</button>
+            <button class="dock-btn" onclick="showClearDrawConfirm()">🗑️ Limpar</button>
+            <button class="dock-btn exit-btn" onclick="closePenDock()">🔓 Destravar Tela</button>
+        </div>
+
+        <div id="clearDrawConfirm" class="inline-confirm" style="margin-top:2px;">
+            <span><strong>Apagar todos os desenhos e formas?</strong> Suas observações escritas serão mantidas.</span>
+            <div style="display:flex; gap:8px;">
+                <button class="confirm-yes" onclick="confirmClearDrawings()">Sim, apagar desenhos</button>
+                <button class="confirm-no" onclick="hideClearDrawConfirm()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="lessonBook">
+        <!-- CAMADA SVG TRANSPARENTE PARA DESENHO, FORMAS E CARIMBOS SOBRE O LIVRO -->
+        <svg id="drawLayer" xmlns="http://www.w3.org/2000/svg"></svg>
+
+        <!-- BOTÕES SUPERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
+
+        <h1>
+            Aula 37: Costumes Passados e Adaptação – "Used to", "Be used to", "Get used to" <span class="emoji-large">🔄⏳👍</span>
+            <span class="subtitle">(Past Customs and Adaptation – "Used to", "Be used to", "Get used to" | Método IPA)</span>
+        </h1>
 
         <div class="theme-intro">
-            <p>Bem-vindo(a) à Aula 37! <span class="emoji-small">✨</span></p>
-            <p>Nesta aula, vamos aprender três estruturas muito úteis para falar sobre o passado e o presente em relação a hábitos e costumes: <strong>"used to", "be used to"</strong> e <strong>"get used to"</strong>. Nosso tema será <strong>Mudanças de hábitos, nostalgia, adaptação a novas culturas ou situações de vida</strong>. Prepare-se para falar sobre como as coisas eram e como nos adaptamos a elas! <span class="emoji-small">🕰️🌍✈️</span></p>
+            <p><strong>Bem-vindo(a) à Aula 37!</strong> <span class="emoji-small">✨</span></p>
+            <p>Nesta aula, vamos aprender três estruturas muito úteis para falar sobre o passado e o presente em relação a hábitos e costumes: <strong>"used to"</strong>, <strong>"be used to"</strong> e <strong>"get used to"</strong>. Nosso tema será <strong>Mudanças de hábitos, nostalgia e adaptação a novas culturas ou situações de vida</strong>. Prepare-se para falar sobre como as coisas eram e como nos adaptamos a elas! <span class="emoji-small">🕰️🌍✈️</span></p>
+            <p style="margin-bottom: 0;"><strong>✏️ Livro Interativo Completo:</strong> Toque no balão <strong>✏️ Caneta / Formas</strong> para <strong>travar a tela</strong> (sem rolar no celular/tablet!) e usar caneta, marca-texto, <strong>retângulo, círculo, seta fina</strong> e carimbos prontos (<strong>❓, ✖️, ✔️</strong>). Quando terminar, toque em <strong>🔓 Destravar Tela</strong> para voltar a rolar normalmente!</p>
         </div>
+
+        <!-- BARRA DE GERENCIAMENTO DAS OBSERVAÇÕES E CANETA -->
+        <div class="notes-toolbar">
+            <div class="notes-toolbar-status">
+                <span>📝</span>
+                <span id="notesSummary">Salvo automaticamente (0/7 observações · 0 marcações)</span>
+            </div>
+            <button class="toolbar-btn pen-cta" onclick="openPenDock('pen')">✏️ Caneta & Formas</button>
+            <button class="toolbar-btn" onclick="openPenDock('highlighter')">🖍️ Marca-texto</button>
+            <button class="toolbar-btn" onclick="exportNotesTxt()">💾 Exportar Notas (.txt)</button>
+            <button class="toolbar-btn danger" onclick="showClearConfirm()">🗑️ Limpar Tudo</button>
+
+            <div id="clearConfirmBox" class="inline-confirm">
+                <span><strong>Tem certeza?</strong> Isso apagará todas as suas observações escritas, respostas dos exercícios e marcações da Aula 37.</span>
+                <div style="display:flex; gap:8px;">
+                    <button class="confirm-yes" onclick="confirmClearAll()">Sim, apagar tudo</button>
+                    <button class="confirm-no" onclick="hideClearConfirm()">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusToast" class="toast-banner"></div>
 
         <h2>37. Falando Sobre Hábitos e Adaptação</h2>
 
-        <section id="used-to-past-habits">
-            <h3>37.1 Hábitos Passados que Não Continuam: "Used to"</h3>
-            <p><strong>"Used to"</strong> é usado para falar sobre hábitos ou situações que eram verdadeiros no passado, mas <strong>não são mais verdadeiros no presente</strong>.</p>
-            <p><strong>Estrutura:</strong> Sujeito + used to + Verbo (forma base).</p>
-            <p><strong>Negativa:</strong> didn't use to + Verbo (forma base).</p>
-            <p><strong>Interrogativa:</strong> Did + Sujeito + use to + Verbo (forma base)?</p>
+        <!-- ==================== SEÇÃO 37.1: USED TO ==================== -->
+        <section id="sec-37-1">
+            <h3>37.1 Hábitos Passados que Não Continuam: "Used to" <span class="emoji-small">🕰️</span></h3>
+            <p><strong>"Used to"</strong> é usado para falar sobre hábitos ou situações que eram verdadeiros no passado, mas <strong>não são mais verdadeiros no presente</strong> ("costumava...").</p>
+
+            <div class="roles-grid">
+                <div class="role-card">
+                    <span class="role-badge">Afirmativa (+)</span>
+                    <div class="formula-pill" style="font-size:0.84rem;">Sujeito + used to + Verbo (forma base)</div>
+                    <div class="mini-example">
+                        <strong>I <span class="example-word">used to live</span> in a small town.</strong> <button class="audio-btn-inline" onclick="playAudio('I used to live in a small town.')">🔊</button>
+                        <span class="details-translation">Eu costumava morar em uma cidade pequena.</span>
+                    </div>
+                </div>
+                <div class="role-card teal">
+                    <span class="role-badge">Negativa (-) e Pergunta (?)</span>
+                    <p style="font-size:0.9rem; margin-bottom:6px;">Com <strong>didn't</strong> ou <strong>Did</strong>, o verbo perde o <strong>-d</strong> e volta para <strong>use to</strong>!</p>
+                    <div class="mini-example">
+                        • <strong>They <span class="example-word">didn't use to</span> like seafood.</strong> <button class="audio-btn-inline" onclick="playAudio('They didn\'t use to like seafood.')">🔊</button><br>
+                        • <strong><span class="example-word">Did you use to</span> watch cartoons?</strong> <button class="audio-btn-inline" onclick="playAudio('Did you use to watch cartoons?')">🔊</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_1">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_1">📝 Minhas Observações – Seção 37.1 ("Used to")</label>
+                    <span class="obs-save-badge" id="badge_obs_37_1">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_37_1" class="obs-textarea" data-section-name="37.1 Hábitos Passados (Used to)" placeholder="Escreva algo que você costumava fazer quando era criança usando 'I used to...'..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_1"></div>
+            </div>
         </section>
 
-        <section id="be-get-used-to">
-             <h3>37.2 Estar Acostumado e Acostumar-se: "Be used to" e "Get used to"</h3>
-             <p><strong>"Be used to"</strong> significa que algo é normal ou familiar para você. <strong>"Get used to"</strong> descreve o processo de se tornar familiar com algo novo.</p>
-             <p><strong>Estrutura:</strong> Sujeito + be/get + used to + <strong>Substantivo ou Gerúndio (-ing)</strong>.</p>
+        <!-- ==================== SEÇÃO 37.2: BE USED TO E GET USED TO ==================== -->
+        <section id="sec-37-2">
+            <h3>37.2 Estar Acostumado e Acostumar-se: "Be used to" e "Get used to" <span class="emoji-small">🌍</span></h3>
+            <p><strong>"Be used to"</strong> significa que algo já é normal ou familiar para você (estado). <strong>"Get used to"</strong> descreve o <strong>processo de adaptação</strong> para se tornar familiar com algo novo.</p>
+
+            <div class="roles-grid">
+                <div class="role-card teal">
+                    <span class="role-badge">Be used to = ESTAR acostumado</span>
+                    <div class="formula-pill" style="font-size:0.82rem;">Sujeito + be + used to + Substantivo / Verbo-ING</div>
+                    <div class="mini-example">
+                        <strong>I <span class="example-word">am used to waking up</span> early.</strong> <button class="audio-btn-inline" onclick="playAudio('I am used to waking up early.')">🔊</button>
+                        <span class="details-translation">Eu estou acostumado a acordar cedo.</span>
+                    </div>
+                </div>
+                <div class="role-card purple">
+                    <span class="role-badge">Get used to = ACOSTUMAR-SE (Processo)</span>
+                    <div class="formula-pill" style="font-size:0.82rem;">Sujeito + get + used to + Substantivo / Verbo-ING</div>
+                    <div class="mini-example">
+                        <strong>I am <span class="example-word">getting used to living</span> in a big city.</strong> <button class="audio-btn-inline" onclick="playAudio('I am getting used to living in a big city.')">🔊</button>
+                        <span class="details-translation">Eu estou me acostumando a morar em uma cidade grande.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="nota-dica">
+                <h4>🚨 A Diferença de Ouro: Verbo Base vs. Gerúndio (-ing)</h4>
+                <p style="margin-bottom:0;">• <strong>used to + VERBO BASE:</strong> Hábito do passado → <em>I used to <strong>wake up</strong> late.</em> (Eu costumava acordar tarde).<br>
+                • <strong>be / get used to + VERBO-ING (ou Substantivo):</strong> Aqui o <strong>to</strong> é uma preposição! → <em>I am used to <strong>waking up</strong> early.</em> (Estou acostumado a acordar cedo).</p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_2">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_2">📝 Minhas Observações – Seção 37.2 ("Be used to" e "Get used to")</label>
+                    <span class="obs-save-badge" id="badge_obs_37_2">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_37_2" class="obs-textarea" data-section-name="37.2 Be used to e Get used to" placeholder="Anote algo com o qual você já está acostumado (I'm used to...) e algo a que está se adaptando (I'm getting used to...)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_2"></div>
+            </div>
         </section>
 
-        <section id="used-to-practice-tables">
-            <h3>37.3 Prática: Comparando e Usando as Três Estruturas</h3>
-            <p>Vamos ver 30 exemplos para entender as diferenças e os usos de cada estrutura.</p>
-            
+        <!-- ==================== SEÇÃO 37.3: 30 FRASES PRÁTICAS ==================== -->
+        <section id="sec-37-3">
+            <h3>37.3 Prática: Comparando e Usando as Três Estruturas (Todos os 30 Exemplos com Áudio) <span class="emoji-small">🗣️🔊</span></h3>
+            <p>Veja todos os <strong>30 exemplos completos</strong> (com IPA e pronúncia simplificada integrais do início ao fim) para dominar a diferença entre <em>used to</em>, <em>be used to</em> e <em>get used to</em>:</p>
+
+            <div class="search-box">
+                <input type="text" id="sentenceSearch" class="search-input" placeholder="🔍 Filtrar nos 30 exemplos (ex: Used to, Be used to, Get used to, piano, seafood, cold, traffic, accent, gym)..." onkeyup="filterSentences()">
+            </div>
+
             <div class="table-responsive-wrapper">
-                <table>
+                <table class="sentence-table">
                     <thead>
                         <tr>
-                            <th style="width: 45%;">Frase em Inglês</th>
-                            <th>Detalhes (IPA / Tradução)</th>
+                            <th style="width: 46%;">Estrutura + Frase em Inglês (Áudio)</th>
+                            <th style="width: 54%;">Pronúncia Completa (IPA + Simplificada) e Tradução</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <!-- Used to -->
-                        <tr>
-                            <td>I <span class="example-word">used to live</span> in a small town. <button class="audio-btn-inline" onclick="playAudio('I used to live in a small town.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ juːst tə lɪv.../</span><br><span class="character-portuguese-phonetics">(ái iúust tã lêv...)</span><span class="details-translation">Eu costumava morar em uma cidade pequena. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>She <span class="example-word">used to play</span> the piano, but now she prefers the guitar. <button class="audio-btn-inline" onclick="playAudio('She used to play the piano, but now she prefers the guitar.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ʃiː juːst tə pleɪ.../</span><br><span class="character-portuguese-phonetics">(xíi iúust tã plêi...)</span><span class="details-translation">Ela costumava tocar piano, mas agora prefere o violão. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>They <span class="example-word">didn't use to like</span> seafood, but now they love it. <button class="audio-btn-inline" onclick="playAudio('They didn\'t use to like seafood, but now they love it.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ˈdɪdnt juːs tə laɪk.../</span><br><span class="character-portuguese-phonetics">(dhêi dê-dãnt iúus tã láik...)</span><span class="details-translation">Eles não costumavam gostar de frutos do mar, mas agora adoram. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td><span class="example-word">Did you use to watch</span> cartoons as a kid? <button class="audio-btn-inline" onclick="playAudio('Did you use to watch cartoons as a kid?')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/dɪd juː juːs tə wɑːtʃ.../</span><br><span class="character-portuguese-phonetics">(dêd iúu iúus tã uótch...)</span><span class="details-translation">Você costumava assistir desenhos quando era criança? (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>He <span class="example-word">used to have</span> long hair, but he cut it. <button class="audio-btn-inline" onclick="playAudio('He used to have long hair, but he cut it.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/hiː juːst tə hæv.../</span><br><span class="character-portuguese-phonetics">(ríi iúust tã rév...)</span><span class="details-translation">Ele costumava ter cabelo comprido, mas cortou. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>This building <span class="example-word">used to be</span> a library. <button class="audio-btn-inline" onclick="playAudio('This building used to be a library.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ðɪs ˈbɪldɪŋ juːst tə biː.../</span><br><span class="character-portuguese-phonetics">(dhês bêl-din iúust tã bíi...)</span><span class="details-translation">Este prédio costumava ser uma biblioteca. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>We <span class="example-word">didn't use to</span> worry about these things. <button class="audio-btn-inline" onclick="playAudio('We didn\'t use to worry about these things.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/wiː ˈdɪdnt juːs tə ˈwɜːri.../</span><br><span class="character-portuguese-phonetics">(uíi dê-dãnt iúus tã uã-ri...)</span><span class="details-translation">Nós não costumávamos nos preocupar com essas coisas. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td><span class="example-word">Did she use to</span> work with you? <button class="audio-btn-inline" onclick="playAudio('Did she use to work with you?')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/dɪd ʃiː juːs tə wɜːrk.../</span><br><span class="character-portuguese-phonetics">(dêd xíi iúus tã uãrk...)</span><span class="details-translation">Ela costumava trabalhar com você? (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>I <span class="example-word">used to believe</span> in Santa Claus. <button class="audio-btn-inline" onclick="playAudio('I used to believe in Santa Claus.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ juːst tə bɪˈliːv.../</span><br><span class="character-portuguese-phonetics">(ái iúust tã bĩ-líiv...)</span><span class="details-translation">Eu costumava acreditar em Papai Noel. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>He <span class="example-word">didn't use to be</span> so shy. <button class="audio-btn-inline" onclick="playAudio('He didn\'t use to be so shy.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/hiː ˈdɪdnt juːs tə biː.../</span><br><span class="character-portuguese-phonetics">(ríi dê-dãnt iúus tã bíi...)</span><span class="details-translation">Ele não costumava ser tão tímido. (Used to)</span></td>
-                        </tr>
-                        <!-- Be used to -->
-                        <tr>
-                            <td>I <span class="example-word">am used to waking up</span> early. <button class="audio-btn-inline" onclick="playAudio('I am used to waking up early.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm juːst tə ˈweɪkɪŋ ʌp.../</span><br><span class="character-portuguese-phonetics">(ái ém iúust tã uêi-kin âp...)</span><span class="details-translation">Estou acostumado a acordar cedo. (Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>She <span class="example-word">is used to</span> the cold weather. <button class="audio-btn-inline" onclick="playAudio('She is used to the cold weather.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ɪz juːst tə ðə koʊld ˈweðər/</span><br><span class="character-portuguese-phonetics">(xíi êz iúust tã dhã côuld ué-dhãr)</span><span class="details-translation">Ela está acostumada com o tempo frio. (Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>They <span class="example-word">are not used to working</span> on weekends. <button class="audio-btn-inline" onclick="playAudio('They are not used to working on weekends.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ðeɪ ɑːr nɑːt juːst tə ˈwɜːrkɪŋ.../</span><br><span class="character-portuguese-phonetics">(dhêi ár nót iúust tã uãr-kin...)</span><span class="details-translation">Eles não estão acostumados a trabalhar nos fins de semana. (Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>Are you <span class="example-word">used to</span> the spicy food here? <button class="audio-btn-inline" onclick="playAudio('Are you used to the spicy food here?')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ɑːr juː juːst tə ðə ˈspaɪsi fuːd.../</span><br><span class="character-portuguese-phonetics">(ár iúu iúust tã dhã spái-si fúud...)</span><span class="details-translation">Você está acostumado com a comida apimentada daqui? (Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>He <span class="example-word">is used to</span> the noise because he lives downtown. <button class="audio-btn-inline" onclick="playAudio('He is used to the noise because he lives downtown.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/hiː ɪz juːst tə ðə nɔɪz.../</span><br><span class="character-portuguese-phonetics">(ríi êz iúust tã dhã nóiz...)</span><span class="details-translation">Ele está acostumado com o barulho porque mora no centro. (Be used to)</span></td>
-                        </tr>
-                        <!-- Get used to -->
-                        <tr>
-                            <td>I am <span class="example-word">getting used to living</span> in a big city. <button class="audio-btn-inline" onclick="playAudio('I am getting used to living in a big city.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm ˈɡetɪŋ juːst tə ˈlɪvɪŋ.../</span><br><span class="character-portuguese-phonetics">(ái ém gué-rin iúust tã lê-vin...)</span><span class="details-translation">Estou me acostumando a morar em uma cidade grande. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>It took him a while to <span class="example-word">get used to</span> his new glasses. <button class="audio-btn-inline" onclick="playAudio('It took him a while to get used to his new glasses.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ɪt tʊk hɪm ə waɪl tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(êt túk rêm ã uái-õl tã guét iúust tã...)</span><span class="details-translation">Levou um tempo para ele se acostumar com seus óculos novos. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>She will have to <span class="example-word">get used to</span> the different culture. <button class="audio-btn-inline" onclick="playAudio('She will have to get used to the different culture.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ʃiː wɪl hæv tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(xíi uêl rév tã guét iúust tã...)</span><span class="details-translation">Ela terá que se acostumar com a cultura diferente. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>How long did it take you to <span class="example-word">get used to</span> driving on the left? <button class="audio-btn-inline" onclick="playAudio('How long did it take you to get used to driving on the left?')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/haʊ lɔːŋ dɪd ɪt teɪk juː tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ráu lón dêd êt têik iúu tã guét iúust tã...)</span><span class="details-translation">Quanto tempo você levou para se acostumar a dirigir na esquerda? (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>I am finding it hard to <span class="example-word">get used to</span> my new schedule. <button class="audio-btn-inline" onclick="playAudio('I am finding it hard to get used to my new schedule.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ æm ˈfaɪndɪŋ ɪt hɑːrd tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ái ém fáin-din êt rárd tã guét iúust tã...)</span><span class="details-translation">Estou achando difícil me acostumar com meu novo horário. (Get used to)</span></td>
-                        </tr>
-                        <!-- Mistos -->
-                        <tr>
-                            <td>She <span class="example-word">is used to</span> the city now, but she <span class="example-word">used to live</span> on a farm. <button class="audio-btn-inline" onclick="playAudio('She is used to the city now, but she used to live on a farm.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/...ʃiː juːst tə lɪv.../</span><br><span class="character-portuguese-phonetics">(...xíi iúust tã lêv...)</span><span class="details-translation">Ela está acostumada com a cidade agora, mas costumava morar em uma fazenda. (Be used to / Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>I <span class="example-word">didn't use to</span> exercise, but now I <span class="example-word">am used to going</span> to the gym. <button class="audio-btn-inline" onclick="playAudio('I didn\'t use to exercise, but now I am used to going to the gym.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ ˈdɪdnt juːs tə ˈeksərsaɪz.../</span><br><span class="character-portuguese-phonetics">(ái dê-dãnt iúus tã ék-sãr-saiz...)</span><span class="details-translation">Eu não costumava me exercitar, mas agora estou acostumado a ir à academia. (Used to / Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>It's challenging to <span class="example-word">get used to</span> a new boss. <button class="audio-btn-inline" onclick="playAudio('It\'s challenging to get used to a new boss.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ɪts ˈtʃæləndʒɪŋ tə ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(êts tché-lãn-djin tã guét iúust tã...)</span><span class="details-translation">É desafiador se acostumar com um novo chefe. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>My parents <span class="example-word">used to read</span> to me every night. <button class="audio-btn-inline" onclick="playAudio('My parents used to read to me every night.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/maɪ ˈperənts juːst tə riːd.../</span><br><span class="character-portuguese-phonetics">(mái pé-rãnts iúust tã ríid...)</span><span class="details-translation">Meus pais costumavam ler para mim todas as noites. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>He'll never <span class="example-word">get used to</span> the cold winters here. <button class="audio-btn-inline" onclick="playAudio('He\'ll never get used to the cold winters here.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/hiːl ˈnevər ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ríil né-võr guét iúust tã...)</span><span class="details-translation">Ele nunca vai se acostumar com os invernos frios daqui. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>Are you <span class="example-word">used to</span> the food in this country? <button class="audio-btn-inline" onclick="playAudio('Are you used to the food in this country?')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ɑːr juː juːst tə ðə fuːd.../</span><br><span class="character-portuguese-phonetics">(ár iúu iúust tã dhã fúud...)</span><span class="details-translation">Você está acostumado com a comida deste país? (Be used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>She <span class="example-word">didn't use to</span> be so confident. <button class="audio-btn-inline" onclick="playAudio('She didn\'t use to be so confident.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ʃiː ˈdɪdnt juːs tə biː.../</span><br><span class="character-portuguese-phonetics">(xíi dê-dãnt iúus tã bíi...)</span><span class="details-translation">Ela não costumava ser tão confiante. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>After a few months, I finally <span class="example-word">got used to</span> the local accent. <button class="audio-btn-inline" onclick="playAudio('After a few months, I finally got used to the local accent.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ˈæftər ə fjuː mʌnθs.../</span><br><span class="character-portuguese-phonetics">(éf-tãr ã fiúu mânths...)</span><span class="details-translation">Depois de alguns meses, eu finalmente me acostumei com o sotaque local. (Get used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>This neighborhood <span class="example-word">used to be</span> much quieter. <button class="audio-btn-inline" onclick="playAudio('This neighborhood used to be much quieter.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/ðɪs ˈneɪbərhʊd juːst tə biː.../</span><br><span class="character-portuguese-phonetics">(dhês nêi-bãr-rúd iúust tã bíi...)</span><span class="details-translation">Este bairro costumava ser muito mais silencioso. (Used to)</span></td>
-                        </tr>
-                        <tr>
-                            <td>I think I will never <span class="example-word">get used to</span> this traffic. <button class="audio-btn-inline" onclick="playAudio('I think I will never get used to this traffic.')">🔊</button></td>
-                            <td class="details-cell"><span class="ipa-symbol">/aɪ θɪŋk aɪ wɪl ˈnevər ɡet juːst tə.../</span><br><span class="character-portuguese-phonetics">(ái thênk ái uêl né-võr guét iúust tã...)</span><span class="details-translation">Acho que nunca vou me acostumar com este trânsito. (Get used to)</span></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="sentencesTableBody"></tbody>
                 </table>
             </div>
-        </section>
 
-        <section id="vocabulario">
-            <h3>Vocabulário da Aula: Hábitos, Costumes e Adaptação 📚</h3>
-            <p>Palavras de nível intermediário para falar sobre mudanças e rotinas.</p>
-            <div class="vocab-grid">
-                <!-- Row 1 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Habit</span><span class="vocab-ipa">/ˈhæbɪt/</span><span class="vocab-pt">HÁBITO</span></div><button class="audio-btn-round" onclick="playAudio('Habit')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Custom</span><span class="vocab-ipa">/ˈkʌstəm/</span><span class="vocab-pt">COSTUME</span></div><button class="audio-btn-round" onclick="playAudio('Custom')">🔊</button></div>
-                <!-- Row 2 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Routine</span><span class="vocab-ipa">/ruːˈtiːn/</span><span class="vocab-pt">ROTINA</span></div><button class="audio-btn-round" onclick="playAudio('Routine')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Adaptation</span><span class="vocab-ipa">/ˌædæpˈteɪʃn/</span><span class="vocab-pt">ADAPTAÇÃO</span></div><button class="audio-btn-round" onclick="playAudio('Adaptation')">🔊</button></div>
-                <!-- Row 3 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To adapt</span><span class="vocab-ipa">/tu əˈdæpt/</span><span class="vocab-pt">ADAPTAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To adapt')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To adjust</span><span class="vocab-ipa">/tu əˈdʒʌst/</span><span class="vocab-pt">AJUSTAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To adjust')">🔊</button></div>
-                <!-- Row 4 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Familiar</span><span class="vocab-ipa">/fəˈmɪliər/</span><span class="vocab-pt">FAMILIAR</span></div><button class="audio-btn-round" onclick="playAudio('Familiar')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Unfamiliar</span><span class="vocab-ipa">/ˌʌnfəˈmɪliər/</span><span class="vocab-pt">NÃO FAMILIAR</span></div><button class="audio-btn-round" onclick="playAudio('Unfamiliar')">🔊</button></div>
-                <!-- Row 5 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Nostalgia</span><span class="vocab-ipa">/nəˈstældʒə/</span><span class="vocab-pt">NOSTALGIA</span></div><button class="audio-btn-round" onclick="playAudio('Nostalgia')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Memory</span><span class="vocab-ipa">/ˈmeməri/</span><span class="vocab-pt">LEMBRANÇA</span></div><button class="audio-btn-round" onclick="playAudio('Memory')">🔊</button></div>
-                <!-- Row 6 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Change</span><span class="vocab-ipa">/tʃeɪndʒ/</span><span class="vocab-pt">MUDANÇA</span></div><button class="audio-btn-round" onclick="playAudio('Change')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Transition</span><span class="vocab-ipa">/trænˈzɪʃn/</span><span class="vocab-pt">TRANSIÇÃO</span></div><button class="audio-btn-round" onclick="playAudio('Transition')">🔊</button></div>
-                <!-- Row 7 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Comfortable</span><span class="vocab-ipa">/ˈkʌmfərtəbl/</span><span class="vocab-pt">CONFORTÁVEL</span></div><button class="audio-btn-round" onclick="playAudio('Comfortable')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Uncomfortable</span><span class="vocab-ipa">/ʌnˈkʌmfərtəbl/</span><span class="vocab-pt">DESCONFORTÁVEL</span></div><button class="audio-btn-round" onclick="playAudio('Uncomfortable')">🔊</button></div>
-                <!-- Row 8 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Normal / Usual</span><span class="vocab-ipa">/ˈnɔːrml/ /ˈjuːʒuəl/</span><span class="vocab-pt">NORMAL</span></div><button class="audio-btn-round" onclick="playAudio('Normal. Usual')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Strange / Weird</span><span class="vocab-ipa">/streɪndʒ/ /wɪrd/</span><span class="vocab-pt">ESTRANHO</span></div><button class="audio-btn-round" onclick="playAudio('Strange. Weird')">🔊</button></div>
-                <!-- Row 9 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Environment</span><span class="vocab-ipa">/ɪnˈvaɪrənmənt/</span><span class="vocab-pt">AMBIENTE</span></div><button class="audio-btn-round" onclick="playAudio('Environment')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Surroundings</span><span class="vocab-ipa">/səˈraʊndɪŋz/</span><span class="vocab-pt">ARREDORES</span></div><button class="audio-btn-round" onclick="playAudio('Surroundings')">🔊</button></div>
-                <!-- Row 10 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Lifestyle</span><span class="vocab-ipa">/ˈlaɪfstaɪl/</span><span class="vocab-pt">ESTILO DE VIDA</span></div><button class="audio-btn-round" onclick="playAudio('Lifestyle')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Circumstance</span><span class="vocab-ipa">/ˈsɜːrkəmstæns/</span><span class="vocab-pt">CIRCUNSTÂNCIA</span></div><button class="audio-btn-round" onclick="playAudio('Circumstance')">🔊</button></div>
-                <!-- Row 11 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To cope with</span><span class="vocab-ipa">/tu koʊp wɪð/</span><span class="vocab-pt">LIDAR COM</span></div><button class="audio-btn-round" onclick="playAudio('To cope with')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To overcome</span><span class="vocab-ipa">/tu ˌoʊvərˈkʌm/</span><span class="vocab-pt">SUPERAR</span></div><button class="audio-btn-round" onclick="playAudio('To overcome')">🔊</button></div>
-                <!-- Row 12 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Accustomed</span><span class="vocab-ipa">/əˈkʌstəmd/</span><span class="vocab-pt">ACOSTUMADO</span></div><button class="audio-btn-round" onclick="playAudio('Accustomed')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To familiarize</span><span class="vocab-ipa">/tu fəˈmɪliəraɪz/</span><span class="vocab-pt">FAMILIARIZAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To familiarize')">🔊</button></div>
-                <!-- Row 13 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Previously</span><span class="vocab-ipa">/ˈpriːviəsli/</span><span class="vocab-pt">ANTERIORMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Previously')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Currently / Nowadays</span><span class="vocab-ipa">/ˈkɜːrəntli/ /ˈnaʊədeɪz/</span><span class="vocab-pt">ATUALMENTE</span></div><button class="audio-btn-round" onclick="playAudio('Currently. Nowadays')">🔊</button></div>
-                <!-- Row 14 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Daily routine</span><span class="vocab-ipa">/ˈdeɪli ruːˈtiːn/</span><span class="vocab-pt">ROTINA DIÁRIA</span></div><button class="audio-btn-round" onclick="playAudio('Daily routine')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">Comfort zone</span><span class="vocab-ipa">/ˈkʌmfərt zoʊn/</span><span class="vocab-pt">ZONA DE CONFORTO</span></div><button class="audio-btn-round" onclick="playAudio('Comfort zone')">🔊</button></div>
-                <!-- Row 15 -->
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To settle in</span><span class="vocab-ipa">/tu ˈsetl ɪn/</span><span class="vocab-pt">ASSENTAR-SE / ACOMODAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To settle in')">🔊</button></div>
-                <div class="vocab-item"><div class="vocab-text"><span class="vocab-en">To fit in</span><span class="vocab-ipa">/tu fɪt ɪn/</span><span class="vocab-pt">ENCAIXAR-SE</span></div><button class="audio-btn-round" onclick="playAudio('To fit in')">🔊</button></div>
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_3">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_3">📝 Minhas Observações – Seção 37.3 (30 Exemplos Práticos)</label>
+                    <span class="obs-save-badge" id="badge_obs_37_3">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_37_3" class="obs-textarea" data-section-name="37.3 Frases Práticas" placeholder="Anote quais frases combinam duas estruturas (como a #21 e a #22) para treinar na conversação..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_3"></div>
             </div>
         </section>
 
-        <section id="tarefa-extra" class="extra-task">
-            <h3>Tarefa Extra ✍️</h3>
-            <h4>Translate the Text</h4>
-            <p>Read the text below about someone's life changes. Pay close attention to the use of "used to," "be used to," and "get used to." Then, try to translate it into Portuguese.</p>
-            <p>
-                When I was younger, I <span class="example-word">used to live</span> in a very small, quiet town. I <span class="example-word">used to know</span> all my neighbors, and I <span class="example-word">didn't use to lock</span> my doors. Life was simple. I was completely <span class="example-word">used to</span> the peace and quiet. In fact, I couldn't imagine living anywhere else.
-                <br><br>
-                Then, I got a job offer in a huge city. At first, it was a major shock. I had to <span class="example-word">get used to</span> the constant noise of traffic. I <span class="example-word">wasn't used to</span> so many people everywhere. For the first few months, I really missed my old life. I told my friends, "I'll never <span class="example-word">get used to living</span> here!"
-                <br><br>
-                Slowly, however, things started to change. I started <span class="example-word">getting used to</span> the fast pace of the city. I found a small coffee shop where the barista remembered my order, which helped me feel more at home. After about a year, I realized I <span class="example-word">was</span> finally <span class="example-word">used to</span> my new environment. I even started to enjoy the energy and the endless opportunities.
-                <br><br>
-                Now, I've lived in the city for five years. I <span class="example-word">am</span> completely <span class="example-word">used to</span> the crowds and the noise. In fact, when I visit my old town, it feels too quiet! It's funny how we can <span class="example-word">get used to</span> almost anything. I still feel nostalgic when I remember how things <span class="example-word">used to be</span>, but I wouldn't change my life now. I am happy with the person I have become through this process of adaptation.
-            </p>
-            <hr>
-            <h4>Quiz</h4>
-            <p>What did the person have to get used to when they first moved to the city?</p>
-            <ol class="quiz-options">
-                <li>The quiet streets.</li>
-                <li>Knowing all their neighbors.</li>
-                <li>The constant noise of traffic.</li>
-                <li>Locking their doors.</li>
-                <li>The taste of the local coffee.</li>
-            </ol>
-            <details class="gabarito">
-                <summary>Ver Resposta do Quiz</summary>
-                <div class="gabarito-content">
-                    Resposta Correta: <strong>c) The constant noise of traffic.</strong>
+        <!-- ==================== SEÇÃO 37.4: VOCABULÁRIO (30 CARDS) ==================== -->
+        <section id="sec-37-4">
+            <h3>37.4 Vocabulário da Aula: Hábitos, Costumes e Adaptação (30 Termos) <span class="emoji-small">📚🔊</span></h3>
+            <p>Palavras e expressões de nível intermediário para falar sobre mudanças, memórias e novas rotinas. Toque no botão azul <strong>🔊</strong> para ouvir a pronúncia:</p>
+
+            <div class="search-box">
+                <input type="text" id="vocabSearch" class="search-input" placeholder="🔍 Filtrar vocabulário (ex: habit, adapt, nostalgia, surroundings, cope, settle in, comfort zone, rotina)..." onkeyup="filterVocab()">
+            </div>
+
+            <div id="vocabGrid" class="vocab-grid"></div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_4">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_4">📝 Minhas Observações – Seção 37.4 (Vocabulário da Aula)</label>
+                    <span class="obs-save-badge" id="badge_obs_37_4">✓ Salvo no navegador</span>
                 </div>
-            </details>
+                <textarea id="obs_37_4" class="obs-textarea" data-section-name="37.4 Vocabulário" placeholder="Anote os termos novos desta aula (como surroundings, accustomed, settle in, fit in, nowadays)..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_4"></div>
+            </div>
         </section>
 
-        <section id="exercicios-finais">
-            <h3>Exercícios Práticos Finais 📝</h3>
+        <!-- ==================== SEÇÃO 37.5: TAREFA EXTRA + QUIZ INTERATIVO ==================== -->
+        <section id="sec-37-5" class="extra-task">
+            <h3 style="margin-top:0; border-left-color: var(--purple); color: #6c3483;">37.5 Tarefa Extra: Leitura, Áudio e Quiz Interativo <span class="emoji-small">✍️🎧</span></h3>
+            <p>Leia e escute o texto abaixo sobre as mudanças na vida de alguém que saiu de uma cidadezinha tranquila para uma metrópole. Preste atenção no uso de <strong>"used to"</strong>, <strong>"be used to"</strong> e <strong>"get used to"</strong>, e tente traduzir o texto na sua caixa de observações!</p>
+
+            <div class="story-card">
+                <div class="story-header">
+                    <strong style="color: #6c3483;">📖 Story: From a Small Town to the Big City</strong>
+                    <button id="storyAudioBtn" class="audio-btn-pill" onclick="toggleStoryAudio()">🔊 Ouvir Texto Completo</button>
+                </div>
+                <p>When I was younger, I <span class="example-word">used to live</span> in a very small, quiet town. I <span class="example-word">used to know</span> all my neighbors, and I <span class="example-word">didn't use to lock</span> my doors. Life was simple. I was completely <span class="example-word">used to</span> the peace and quiet. In fact, I couldn't imagine living anywhere else.</p>
+                <p>Then, I got a job offer in a huge city. At first, it was a major shock. I had to <span class="example-word">get used to</span> the constant noise of traffic. I <span class="example-word">wasn't used to</span> so many people everywhere. For the first few months, I really missed my old life. I told my friends, "I'll never <span class="example-word">get used to living</span> here!"</p>
+                <p>Slowly, however, things started to change. I started <span class="example-word">getting used to</span> the fast pace of the city. I found a small coffee shop where the barista remembered my order, which helped me feel more at home. After about a year, I realized I <span class="example-word">was</span> finally <span class="example-word">used to</span> my new environment. I even started to enjoy the energy and the endless opportunities.</p>
+                <p style="margin-bottom:0;">Now, I've lived in the city for five years. I <span class="example-word">am</span> completely <span class="example-word">used to</span> the crowds and the noise. In fact, when I visit my old town, it feels too quiet! It's funny how we can <span class="example-word">get used to</span> almost anything. I still feel nostalgic when I remember how things <span class="example-word">used to be</span>, but I wouldn't change my life now. I am happy with the person I have become through this process of adaptation.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div class="quiz-question">
+                    <p><strong>Quiz 1 (Compreensão do Texto):</strong> What did the person have to get used to when they first moved to the city?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Ruas silenciosas eram características da cidade pequena de onde a pessoa veio.')">a) The quiet streets.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! A pessoa costumava conhecer todos os vizinhos na cidade pequena, não na metrópole.')">b) Knowing all their neighbors.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q1', 'Perfeito! O segundo parágrafo afirma claramente: &ldquo;I had to get used to the constant noise of traffic.&rdquo; (Tive que me acostumar com o barulho constante do trânsito).')">c) The constant noise of traffic.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! O texto menciona que antigamente a pessoa não trancava as portas, mas o choque inicial citado na cidade foi o barulho constante do trânsito.')">d) Locking their doors.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q1', 'Incorreto! Pelo contrário, a cafeteria local ajudou a pessoa a se sentir mais em casa.')">e) The taste of the local coffee.</button>
+                    <div id="feedback-q1" class="quiz-feedback"></div>
+                </div>
+
+                <div class="quiz-question">
+                    <p><strong>Quiz 2 (Armadilha Gramatical):</strong> Qual frase está <strong>100% CORRETA</strong> para dizer <em>"Eu estou me acostumando a morar aqui"</em>?</p>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Cuidado! Depois de &ldquo;get used to&rdquo;, o verbo seguinte DEVE receber -ing (living), não a forma base (live).')">a) I am getting used to live here.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, true, 'q2', 'Exato! &ldquo;Be used to&rdquo; e &ldquo;get used to&rdquo; exigem substantivo ou verbo no gerúndio (-ing): &ldquo;I am getting used to living here.&rdquo;')">b) I am getting used to living here.</button>
+                    <button class="quiz-btn" onclick="checkQuiz(this, false, 'q2', 'Incorreto! &ldquo;I used to live here&rdquo; significa &ldquo;Eu costumava morar aqui&rdquo; (hábito do passado que já acabou).')">c) I used to live here.</button>
+                    <div id="feedback-q2" class="quiz-feedback"></div>
+                </div>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_5" style="margin-bottom:0;">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_5">📝 Minhas Observações – Seção 37.5 (Tradução do Texto e Anotações)</label>
+                    <span class="obs-save-badge" id="badge_obs_37_5">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_37_5" class="obs-textarea" data-section-name="37.5 Tarefa Extra (Tradução)" placeholder="Escreva aqui sua tradução do texto ou conte uma mudança importante da sua própria vida..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_5"></div>
+            </div>
+        </section>
+
+        <!-- ==================== SEÇÃO 37.6: EXERCÍCIOS PRÁTICOS FINAIS ==================== -->
+        <section id="sec-37-6">
+            <h3>37.6 Exercícios Práticos Finais (Editáveis e Salvos Automaticamente) <span class="emoji-small">📝</span></h3>
             <div class="secao-exercicios">
-                <h4>Parte 1: Escolha a Estrutura Correta</h4>
-                <p>Complete as frases com "used to", "am/is/are used to" ou "get used to" (conjugado se necessário) + a forma correta do verbo/substantivo.</p>
-                <ol class="exercise-list">
-                    <li>When I lived in Japan, I had to <span class="fill-in-blank"></span> (eat) with chopsticks.</li>
-                    <li>She <span class="fill-in-blank"></span> (live) in a small village, but now she lives in the capital.</li>
-                    <li>I <span class="fill-in-blank"></span> (the noise) now, but it was difficult at first.</li>
+                <h4 style="margin-top:0;">Parte 1: Escolha a Estrutura Correta</h4>
+                <p>Complete as frases digitando <strong>"used to"</strong>, <strong>"am/is/are used to"</strong> ou <strong>"get used to"</strong> (conjugado se necessário) + a forma correta do verbo/substantivo entre parênteses:</p>
+                <ol>
+                    <li>When I lived in Japan, I had to <input type="text" id="ex37_1_1" class="exercise-input" placeholder="estrutura + eat"> (eat) with chopsticks.</li>
+                    <li>She <input type="text" id="ex37_1_2" class="exercise-input" placeholder="estrutura + live"> (live) in a small village, but now she lives in the capital.</li>
+                    <li>I <input type="text" id="ex37_1_3" class="exercise-input" placeholder="estrutura + the noise"> (the noise) now, but it was difficult at first.</li>
                 </ol>
+
+                <details class="gabarito">
+                    <summary>📖 Ver Gabarito dos Exercícios com Áudio 🔊</summary>
+                    <div class="gabarito-content">
+                        <p><strong>Respostas da Parte 1:</strong></p>
+                        <p>1. When I lived in Japan, I had to <strong>get used to eating</strong> with chopsticks. <button class="audio-btn-inline" onclick="playAudio('When I lived in Japan, I had to get used to eating with chopsticks.')">🔊</button></p>
+                        <p>2. She <strong>used to live</strong> in a small village, but now she lives in the capital. <button class="audio-btn-inline" onclick="playAudio('She used to live in a small village, but now she lives in the capital.')">🔊</button></p>
+                        <p>3. I <strong>am used to the noise</strong> now, but it was difficult at first. <button class="audio-btn-inline" onclick="playAudio('I am used to the noise now, but it was difficult at first.')">🔊</button></p>
+                    </div>
+                </details>
             </div>
-            <details class="gabarito">
-                <summary>Ver Gabarito dos Exercícios</summary>
-                <div class="gabarito-content">
-                    <p><strong>Parte 1:</strong> 1. get used to eating, 2. used to live, 3. am used to the noise.</p>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_37_6">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_37_6">📝 Minhas Observações – Seção 37.6 (Exercícios Práticos)</label>
+                    <span class="obs-save-badge" id="badge_obs_37_6">✓ Salvo no navegador</span>
                 </div>
-            </details>
+                <textarea id="obs_37_6" class="obs-textarea" data-section-name="37.6 Exercícios Práticos" placeholder="Anote seu resultado nos exercícios ou crie mais 3 frases comparando as três estruturas..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_37_6"></div>
+            </div>
         </section>
 
+        <!-- ==================== CONCLUSÃO ==================== -->
         <section id="conclusao">
-            <h3>Conclusão 🥳</h3>
-            <p>Parabéns por concluir a Aula 37! Você aprendeu as diferenças e os usos de "used to", "be used to" e "get used to". Essas estruturas são fundamentais para falar sobre hábitos passados, coisas com as quais estamos acostumados e o processo de adaptação a novas situações.</p>
-            <p>Na Aula 38: "Desvendando Palavras Parecidas e Falsos Amigos", vamos explorar algumas palavras que podem causar confusão. Até lá!</p>
+            <h3>Conclusão da Aula 37 <span class="emoji-small">🥳</span></h3>
+            <div class="nota-dica">
+                <p><strong>Parabéns por concluir a Aula 37!</strong> Você aprendeu as diferenças e os usos de <strong>"used to"</strong>, <strong>"be used to"</strong> e <strong>"get used to"</strong>. Essas estruturas são fundamentais para falar sobre hábitos passados, coisas com as quais estamos acostumados e o processo de adaptação a novas situações.</p>
+                <p style="margin-bottom:0;">Na <strong>Aula 38: "Desvendando Palavras Parecidas e Falsos Amigos"</strong>, vamos explorar algumas palavras que podem causar confusão. Até lá!</p>
+            </div>
+
+            <div class="obs-box empty-note" data-obs-wrapper="obs_final">
+                <div class="obs-header">
+                    <label class="obs-title" for="obs_final">📝 Observações Gerais e Resumo Pessoal da Aula 37</label>
+                    <span class="obs-save-badge" id="badge_obs_final">✓ Salvo no navegador</span>
+                </div>
+                <textarea id="obs_final" class="obs-textarea" data-section-name="Resumo Geral da Aula 37" placeholder="Espaço livre para seu resumo final da Aula 37, metas de revisão ou anotações pessoais..."></textarea>
+                <div class="obs-print-mirror" id="mirror_obs_final"></div>
+            </div>
         </section>
 
-        <!-- Botão Navegação Rodapé -->
-        <a href="https://espaco-liberdade.github.io/inglesipa/" class="nav-btn">⬅ Voltar ao Menu</a>
+        <!-- BOTÕES INFERIORES: MENU PRINCIPAL + PDF -->
+        <div class="top-actions" style="margin-top: 26px;">
+            <button class="nav-btn" onclick="location.href='https://espaco-liberdade.github.io/inglesipa/'">← Voltar ao Menu Principal</button>
+            <button class="pdf-btn" onclick="printWithNotes()">📄 Salvar como PDF (A4) com Marcações</button>
+        </div>
     </div>
 
-    <!-- SCRIPT DE ÁUDIO OTIMIZADO -->
     <script>
-        let voices = [];
-        
-        function loadVoices() {
-            voices = window.speechSynthesis.getVoices();
+        // =========================================================================
+        // 1. DADOS COMPLETOS DA AULA 37 (TODAS AS 30 FRASES + TODOS OS 30 TERMOS)
+        // =========================================================================
+        // Formato: [Frase HTML, IPA completo, Guia fonético completo, Tradução, Rótulo Estrutura, Classe CSS]
+        const usedToSentences = [
+            // Used to (1-10)
+            ["I <b>used to live</b> in a small town.", "/aɪ juːst tə lɪv ɪn ə smɔːl taʊn/", "(ái IÚUST tã LÊV în ã SMÓL TÁUN)", "Eu costumava morar em uma cidade pequena.", "Used to", "usedto"],
+            ["She <b>used to play</b> the piano, but now she prefers the guitar.", "/ʃiː juːst tə pleɪ ðə piˈænoʊ bʌt naʊ ʃiː prɪˈfɜːrz ðə ɡɪˈtɑːr/", "(xíi IÚUST tã PLÊI dhã pi-É-nôu, bât NÁU xíi pri-FÃRZ dhã gui-TÁR)", "Ela costumava tocar piano, mas agora prefere o violão.", "Used to", "usedto"],
+            ["They <b>didn't use to like</b> seafood, but now they love it.", "/ðeɪ ˈdɪdnt juːs tə laɪk ˈsiːfuːd bʌt naʊ ðeɪ lʌv ɪt/", "(dhêi DÊ-dãnt IÚUS tã LÁIK SÍI-fúud, bât NÁU dhêi LÂV êt)", "Eles não costumavam gostar de frutos do mar, mas agora adoram.", "Used to (Negativa)", "usedto"],
+            ["<b>Did you use to watch</b> cartoons as a kid?", "/dɪd juː juːs tə wɑːtʃ kɑːrˈtuːnz æz ə kɪd/", "(dêd iúu IÚUS tã UÓTCH cár-TÚUNZ éz ã KÊD?)", "Você costumava assistir desenhos quando era criança?", "Used to (Pergunta)", "usedto"],
+            ["He <b>used to have</b> long hair, but he cut it.", "/hiː juːst tə hæv lɔːŋ her bʌt hiː kʌt ɪt/", "(ríi IÚUST tã RÉV LÓNG RÉR, bât ríi CÂT êt)", "Ele costumava ter cabelo comprido, mas cortou.", "Used to", "usedto"],
+            ["This building <b>used to be</b> a library.", "/ðɪs ˈbɪldɪŋ juːst tə biː ə ˈlaɪbreri/", "(dhês BÊL-din IÚUST tã bíi ã LÁI-bre-ri)", "Este prédio costumava ser uma biblioteca.", "Used to", "usedto"],
+            ["We <b>didn't use to</b> worry about these things.", "/wiː ˈdɪdnt juːs tə ˈwɜːri əˈbaʊt ðiːz θɪŋz/", "(uíi DÊ-dãnt IÚUS tã UÃ-ri ã-BÁUT DHÍIZ THÊNGZ)", "Nós não costumávamos nos preocupar com essas coisas.", "Used to (Negativa)", "usedto"],
+            ["<b>Did she use to</b> work with you?", "/dɪd ʃiː juːs tə wɜːrk wɪθ juː/", "(dêd xíi IÚUS tã UÃRK uêth iúu?)", "Ela costumava trabalhar com você?", "Used to (Pergunta)", "usedto"],
+            ["I <b>used to believe</b> in Santa Claus.", "/aɪ juːst tə bɪˈliːv ɪn ˈsæntə klɔːz/", "(ái IÚUST tã bi-LÍIV în SÉN-tã CLÓZ)", "Eu costumava acreditar em Papai Noel.", "Used to", "usedto"],
+            ["He <b>didn't use to be</b> so shy.", "/hiː ˈdɪdnt juːs tə biː soʊ ʃaɪ/", "(ríi DÊ-dãnt IÚUS tã bíi sôu XÁI)", "Ele não costumava ser tão tímido.", "Used to (Negativa)", "usedto"],
+
+            // Be used to (11-15)
+            ["I <b>am used to waking up</b> early.", "/aɪ æm juːst tə ˈweɪkɪŋ ʌp ˈɜːrli/", "(ái ém IÚUST tã UÊI-kin ÂP ÃR-li)", "Estou acostumado a acordar cedo.", "Be used to (+ ING)", "beused"],
+            ["She <b>is used to</b> the cold weather.", "/ʃiː ɪz juːst tə ðə koʊld ˈweðər/", "(xíi êz IÚUST tã dhã CÔULD UÉ-dhãr)", "Ela está acostumada com o tempo frio.", "Be used to (+ Subst.)", "beused"],
+            ["They <b>are not used to working</b> on weekends.", "/ðeɪ ɑːr nɑːt juːst tə ˈwɜːrkɪŋ ɑːn ˈwiːkendz/", "(dhêi ár NÓT IÚUST tã UÃR-kin ón UÍI-kendz)", "Eles não estão acostumados a trabalhar nos fins de semana.", "Be used to (+ ING)", "beused"],
+            ["Are you <b>used to</b> the spicy food here?", "/ɑːr juː juːst tə ðə ˈspaɪsi fuːd hɪr/", "(ár iúu IÚUST tã dhã SPÁI-si FÚUD RÍIR?)", "Você está acostumado com a comida apimentada daqui?", "Be used to (+ Subst.)", "beused"],
+            ["He <b>is used to</b> the noise because he lives downtown.", "/hiː ɪz juːst tə ðə nɔɪz bɪˈkɔːz hiː lɪvz ˌdaʊnˈtaʊn/", "(ríi êz IÚUST tã dhã NÓIZ bi-CÓZ ríi LÊVZ dáun-TÁUN)", "Ele está acostumado com o barulho porque mora no centro.", "Be used to (+ Subst.)", "beused"],
+
+            // Get used to (16-20)
+            ["I am <b>getting used to living</b> in a big city.", "/aɪ æm ˈɡetɪŋ juːst tə ˈlɪvɪŋ ɪn ə bɪɡ ˈsɪti/", "(ái ém GUÉ-rin IÚUST tã LÊ-vin în ã BÊG SÊ-ri)", "Estou me acostumando a morar em uma cidade grande.", "Get used to (+ ING)", "getused"],
+            ["It took him a while to <b>get used to</b> his new glasses.", "/ɪt tʊk hɪm ə waɪl tə ɡet juːst tə hɪz nuː ˈɡlæsɪz/", "(êt TÚK rêm ã UÁI-õl tã GUÉT IÚUST tã rêz NÚU GLÉ-sêz)", "Levou um tempo para ele se acostumar com seus óculos novos.", "Get used to (+ Subst.)", "getused"],
+            ["She will have to <b>get used to</b> the different culture.", "/ʃiː wɪl hæv tə ɡet juːst tə ðə ˈdɪfrənt ˈkʌltʃər/", "(xíi uêl RÉV tã GUÉT IÚUST tã dhã DÊ-frãnt CÂL-tchãr)", "Ela terá que se acostumar com a cultura diferente.", "Get used to (+ Subst.)", "getused"],
+            ["How long did it take you to <b>get used to</b> driving on the left?", "/haʊ lɔːŋ dɪd ɪt teɪk juː tə ɡet juːst tə ˈdraɪvɪŋ ɑːn ðə left/", "(ráu LÓNG dêd êt TÊIK iúu tã GUÉT IÚUST tã DRÁI-vin ón dhã LÉFT?)", "Quanto tempo você levou para se acostumar a dirigir na esquerda?", "Get used to (+ ING)", "getused"],
+            ["I am finding it hard to <b>get used to</b> my new schedule.", "/aɪ æm ˈfaɪndɪŋ ɪt hɑːrd tə ɡet juːst tə maɪ nuː ˈskedʒuːl/", "(ái ém FÁIN-din êt RÁRD tã GUÉT IÚUST tã mái NÚU SKÉ-djul)", "Estou achando difícil me acostumar com meu novo horário.", "Get used to (+ Subst.)", "getused"],
+
+            // Mistos e Revisão Geral (21-30)
+            ["She <b>is used to</b> the city now, but she <b>used to live</b> on a farm.", "/ʃiː ɪz juːst tə ðə ˈsɪti naʊ bʌt ʃiː juːst tə lɪv ɑːn ə fɑːrm/", "(xíi êz IÚUST tã dhã SÊ-ri NÁU, bât xíi IÚUST tã LÊV ón ã FÁRM)", "Ela está acostumada com a cidade agora, mas costumava morar em uma fazenda.", "Be used to + Used to", "mixed"],
+            ["I <b>didn't use to</b> exercise, but now I <b>am used to going</b> to the gym.", "/aɪ ˈdɪdnt juːs tu ˈeksərsaɪz bʌt naʊ aɪ æm juːst tə ˈɡoʊɪŋ tə ðə dʒɪm/", "(ái DÊ-dãnt IÚUS tu ÉK-sãr-saiz, bât NÁU ái ém IÚUST tã GÔU-in tã dhã DJÊM)", "Eu não costumava me exercitar, mas agora estou acostumado a ir à academia.", "Used to + Be used to", "mixed"],
+            ["It's challenging to <b>get used to</b> a new boss.", "/ɪts ˈtʃæləndʒɪŋ tə ɡet juːst tə ə nuː bɔːs/", "(êts TCHÉ-lãn-djin tã GUÉT IÚUST tã ã NÚU BÓS)", "É desafiador se acostumar com um novo chefe.", "Get used to", "getused"],
+            ["My parents <b>used to read</b> to me every night.", "/maɪ ˈperənts juːst tə riːd tə miː ˈevri naɪt/", "(mái PÉ-rãnts IÚUST tã RÍID tã míi É-vri NÁIT)", "Meus pais costumavam ler para mim todas as noites.", "Used to", "usedto"],
+            ["He'll never <b>get used to</b> the cold winters here.", "/hiːl ˈnevər ɡet juːst tə ðə koʊld ˈwɪntərz hɪr/", "(ríil NÉ-võr GUÉT IÚUST tã dhã CÔULD UÊN-tãrz RÍIR)", "Ele nunca vai se acostumar com os invernos frios daqui.", "Get used to", "getused"],
+            ["Are you <b>used to</b> the food in this country?", "/ɑːr juː juːst tə ðə fuːd ɪn ðɪs ˈkʌntri/", "(ár iúu IÚUST tã dhã FÚUD în DHÊS CÂN-tri?)", "Você está acostumado com a comida deste país?", "Be used to", "beused"],
+            ["She <b>didn't use to</b> be so confident.", "/ʃiː ˈdɪdnt juːs tə biː soʊ ˈkɑːnfɪdənt/", "(xíi DÊ-dãnt IÚUS tã bíi sôu CÓN-fĩ-dãnt)", "Ela não costumava ser tão confiante.", "Used to (Negativa)", "usedto"],
+            ["After a few months, I finally <b>got used to</b> the local accent.", "/ˈæftər ə fjuː mʌnθs aɪ ˈfaɪnəli ɡɑːt juːst tə ðə ˈloʊkl ˈæksent/", "(ÉF-tãr ã FIÚU MÂNTHS, ái FÁI-nã-li GÓT IÚUST tã dhã LÔU-cõl ÉK-sênt)", "Depois de alguns meses, eu finalmente me acostumei com o sotaque local.", "Get used to (Passado)", "getused"],
+            ["This neighborhood <b>used to be</b> much quieter.", "/ðɪs ˈneɪbərhʊd juːst tə biː mʌtʃ ˈkwaɪətər/", "(dhês NÊI-bãr-rúd IÚUST tã bíi MÂTCH CUÁI-ã-tãr)", "Este bairro costumava ser muito mais silencioso.", "Used to", "usedto"],
+            ["I think I will never <b>get used to</b> this traffic.", "/aɪ θɪŋk aɪ wɪl ˈnevər ɡet juːst tə ðɪs ˈtræfɪk/", "(ái THÊNK ái uêl NÉ-võr GUÉT IÚUST tã DHÊS TRÉ-fêk)", "Acho que nunca vou me acostumar com este trânsito.", "Get used to (Futuro)", "getused"]
+        ];
+
+        const vocabWords = [
+            ["Habit", "/ˈhæbɪt/", "(RÉ-bêt)", "Hábito"],
+            ["Custom", "/ˈkʌstəm/", "(CÂS-tãm)", "Costume"],
+            ["Routine", "/ruːˈtiːn/", "(ruu-TÍIN)", "Rotina"],
+            ["Adaptation", "/ˌædæpˈteɪʃn/", "(é-dep-TÊI-shãn)", "Adaptação"],
+            ["To adapt", "/tu əˈdæpt/", "(tu ã-DÉPT)", "Adaptar-se"],
+            ["To adjust", "/tu əˈdʒʌst/", "(tu ã-DJÂST)", "Ajustar-se"],
+            ["Familiar", "/fəˈmɪliər/", "(fã-MÊ-liãr)", "Familiar"],
+            ["Unfamiliar", "/ˌʌnfəˈmɪliər/", "(ân-fã-MÊ-liãr)", "Não familiar"],
+            ["Nostalgia", "/nəˈstældʒə/", "(nõ-STÉL-djã)", "Nostalgia"],
+            ["Memory", "/ˈmeməri/", "(MÉ-mõ-ri)", "Lembrança"],
+            ["Change", "/tʃeɪndʒ/", "(TCHÊINDJ)", "Mudança"],
+            ["Transition", "/trænˈzɪʃn/", "(trén-ZÊ-shãn)", "Transição"],
+            ["Comfortable", "/ˈkʌmftəbl/", "(CÂMF-tã-bõl)", "Confortável"],
+            ["Uncomfortable", "/ʌnˈkʌmftəbl/", "(ân-CÂMF-tã-bõl)", "Desconfortável"],
+            ["Normal / Usual", "/ˈnɔːrml/ · /ˈjuːʒuəl/", "(NÓR-mõl / IÚU-juãl)", "Normal", "Normal. Usual"],
+            ["Strange / Weird", "/streɪndʒ/ · /wɪrd/", "(STRÊINDJ / UÍIRD)", "Estranho", "Strange. Weird"],
+            ["Environment", "/ɪnˈvaɪrənmənt/", "(ên-VÁI-rãn-mãnt)", "Ambiente"],
+            ["Surroundings", "/səˈraʊndɪŋz/", "(sã-RÁUN-dinz)", "Arredores"],
+            ["Lifestyle", "/ˈlaɪfstaɪl/", "(LÁIF-stail)", "Estilo de vida"],
+            ["Circumstance", "/ˈsɜːrkəmstæns/", "(SÃR-cãm-sténs)", "Circunstância"],
+            ["To cope with", "/tu koʊp wɪð/", "(tu CÔUP uêdh)", "Lidar com"],
+            ["To overcome", "/tu ˌoʊvərˈkʌm/", "(tu ôu-võr-CÂM)", "Superar"],
+            ["Accustomed", "/əˈkʌstəmd/", "(ã-CÂS-tãmd)", "Acostumado"],
+            ["To familiarize", "/tu fəˈmɪliəraɪz/", "(tu fã-MÊ-liã-raiz)", "Familiarizar-se"],
+            ["Previously", "/ˈpriːviəsli/", "(PRÍI-viãs-li)", "Anteriormente"],
+            ["Currently / Nowadays", "/ˈkɜːrəntli/ · /ˈnaʊədeɪz/", "(CÃ-rãnt-li / NÁU-ã-deiz)", "Atualmente", "Currently. Nowadays"],
+            ["Daily routine", "/ˈdeɪli ruːˈtiːn/", "(DÊI-li ruu-TÍIN)", "Rotina diária"],
+            ["Comfort zone", "/ˈkʌmfərt zoʊn/", "(CÂM-fõrt ZÔUN)", "Zona de conforto"],
+            ["To settle in", "/tu ˈsetl ɪn/", "(tu SÉ-rõl ên)", "Assentar-se / Acomodar-se"],
+            ["To fit in", "/tu fɪt ɪn/", "(tu FÊT ên)", "Encaixar-se"]
+        ];
+
+        const fullStoryText = `When I was younger, I used to live in a very small, quiet town. I used to know all my neighbors, and I didn't use to lock my doors. Life was simple. I was completely used to the peace and quiet. In fact, I couldn't imagine living anywhere else. Then, I got a job offer in a huge city. At first, it was a major shock. I had to get used to the constant noise of traffic. I wasn't used to so many people everywhere. For the first few months, I really missed my old life. I told my friends, I'll never get used to living here! Slowly, however, things started to change. I started getting used to the fast pace of the city. I found a small coffee shop where the barista remembered my order, which helped me feel more at home. After about a year, I realized I was finally used to my new environment. I even started to enjoy the energy and the endless opportunities. Now, I've lived in the city for five years. I am completely used to the crowds and the noise. In fact, when I visit my old town, it feels too quiet! It's funny how we can get used to almost anything. I still feel nostalgic when I remember how things used to be, but I wouldn't change my life now. I am happy with the person I have become through this process of adaptation.`;
+
+        // =========================================================================
+        // 2. RENDERIZAÇÃO DAS 30 FRASES E DOS 30 CARDS DE VOCABULÁRIO
+        // =========================================================================
+        function renderSentencesTable() {
+            const tbody = document.getElementById('sentencesTableBody');
+            tbody.innerHTML = usedToSentences.map((item, idx) => {
+                const cleanText = item[0].replace(/<\/?b>/g, '');
+                const searchData = `${cleanText} ${item[3]} ${item[4]}`.toLowerCase();
+                return `
+                <tr class="sentence-row" data-search="${searchData.replace(/"/g, '&quot;')}">
+                    <td>
+                        <div>
+                            <span class="num-badge">#${idx + 1}</span>
+                            <span class="type-pill ${item[5]}">${item[4]}</span>
+                        </div>
+                        <span class="sentence-en">${item[0]}</span>
+                        <button class="audio-btn-inline" onclick="playSentenceAudio(${idx})" title="Ouvir frase #${idx + 1}">🔊</button>
+                    </td>
+                    <td>
+                        <span class="ipa-symbol">${item[1]}</span>
+                        <span class="character-portuguese-phonetics">${item[2]}</span>
+                        <span class="details-translation">${item[3]}</span>
+                    </td>
+                </tr>`;
+            }).join('');
         }
 
-        loadVoices();
+        function renderVocabGrid() {
+            const grid = document.getElementById('vocabGrid');
+            grid.innerHTML = vocabWords.map((v, idx) => {
+                const searchData = `${v[0]} ${v[3]}`.toLowerCase();
+                return `
+                <div class="vocab-item" data-search="${searchData.replace(/"/g, '&quot;')}">
+                    <div class="vocab-text">
+                        <span class="vocab-en">${v[0]}</span>
+                        <span class="vocab-ipa">${v[1]}</span>
+                        <span class="vocab-phon">${v[2]}</span>
+                        <span class="vocab-pt">${v[3]}</span>
+                    </div>
+                    <button class="audio-btn-round" onclick="playVocabAudio(${idx})" title="Ouvir ${v[0]}">🔊</button>
+                </div>`;
+            }).join('');
+        }
 
-        if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        function filterSentences() {
+            const q = document.getElementById('sentenceSearch').value.toLowerCase();
+            document.querySelectorAll('.sentence-row').forEach(row => {
+                row.style.display = row.getAttribute('data-search').includes(q) ? '' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        function filterVocab() {
+            const q = document.getElementById('vocabSearch').value.toLowerCase();
+            document.querySelectorAll('.vocab-item').forEach(card => {
+                card.style.display = card.getAttribute('data-search').includes(q) ? 'flex' : 'none';
+            });
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 3. SISTEMA AVANÇADO DE DESENHO, FORMAS, CARIMBOS E TRAVA REAL DE TELA
+        // =========================================================================
+        const STORAGE_PREFIX = 'inglesipa_aula37_';
+        const DRAWINGS_KEY = 'drawings_v2';
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const drawLayer = document.getElementById('drawLayer');
+        const lessonBook = document.getElementById('lessonBook');
+
+        let penDockOpen = false;
+        let currentTool = 'pen'; // pen | highlighter | rect | ellipse | arrow | stamp-question | stamp-x | stamp-check | eraser
+        let currentColor = '#e11d48';
+        let currentPenSize = 4;
+        let strokesHidden = false;
+        let strokes = [];
+        let isDrawing = false;
+        let isErasing = false;
+        let activeStroke = null;
+        let activeEl = null;
+
+        // BLOQUEIO TOTAL DE ROLAGEM NO CELULAR / TABLET / DESKTOP QUANDO A CANETA ESTIVER ATIVA
+        function preventTouchScroll(e) {
+            if (!penDockOpen) return;
+            if (e.target && (e.target.closest('#penDock') || e.target.closest('#penFab'))) {
+                return;
+            }
+            e.preventDefault();
+        }
+
+        function preventWheelScroll(e) {
+            if (!penDockOpen) return;
+            e.preventDefault();
+        }
+
+        document.addEventListener('touchmove', preventTouchScroll, { passive: false });
+        document.addEventListener('wheel', preventWheelScroll, { passive: false });
+
+        // Atalho seguro no teclado (apenas ESC para destravar a tela sem conflitar com letras)
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && penDockOpen) {
+                closePenDock();
+                showToast('🔓 Tela destravada para leitura e rolagem!');
+            }
+        });
+
+        function syncSvgSize() {
+            if (!lessonBook || !drawLayer) return;
+            const w = lessonBook.clientWidth;
+            const h = lessonBook.scrollHeight;
+            drawLayer.setAttribute('width', w);
+            drawLayer.setAttribute('height', h);
+            drawLayer.style.height = h + 'px';
+        }
+
+        function buildSmoothPath(points) {
+            if (!points || points.length === 0) return '';
+            if (points.length === 1) {
+                const [x, y] = points[0];
+                return `M ${x} ${y} L ${x + 0.1} ${y + 0.1}`;
+            }
+            let d = `M ${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`;
+            for (let i = 1; i < points.length - 1; i++) {
+                const midX = ((points[i][0] + points[i + 1][0]) / 2).toFixed(1);
+                const midY = ((points[i][1] + points[i + 1][1]) / 2).toFixed(1);
+                d += ` Q ${points[i][0].toFixed(1)} ${points[i][1].toFixed(1)}, ${midX} ${midY}`;
+            }
+            const last = points[points.length - 1];
+            d += ` L ${last[0].toFixed(1)} ${last[1].toFixed(1)}`;
+            return d;
+        }
+
+        function createSvgElementForStroke(s) {
+            // 1. CANETA LIVRE OU MARCA-TEXTO
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const path = document.createElementNS(svgNS, 'path');
+                path.setAttribute('d', buildSmoothPath(s.points));
+                path.setAttribute('fill', 'none');
+                path.setAttribute('stroke', s.color);
+                path.setAttribute('stroke-linecap', 'round');
+                path.setAttribute('stroke-linejoin', 'round');
+                if (s.tool === 'highlighter') {
+                    path.setAttribute('stroke-width', s.width * 4.5);
+                    path.setAttribute('stroke-opacity', '0.36');
+                    path.classList.add('stroke-highlighter');
+                } else {
+                    path.setAttribute('stroke-width', s.width);
+                    path.setAttribute('stroke-opacity', '0.94');
+                }
+                return path;
+            }
+
+            // 2. RETÂNGULO PRONTO
+            if (s.tool === 'rect') {
+                const rect = document.createElementNS(svgNS, 'rect');
+                const x = Math.min(s.x1, s.x2);
+                const y = Math.min(s.y1, s.y2);
+                const w = Math.abs(s.x2 - s.x1);
+                const h = Math.abs(s.y2 - s.y1);
+                rect.setAttribute('x', x.toFixed(1));
+                rect.setAttribute('y', y.toFixed(1));
+                rect.setAttribute('width', w.toFixed(1));
+                rect.setAttribute('height', h.toFixed(1));
+                rect.setAttribute('rx', '4');
+                rect.setAttribute('fill', 'none');
+                rect.setAttribute('stroke', s.color);
+                rect.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                rect.setAttribute('stroke-opacity', '0.94');
+                return rect;
+            }
+
+            // 3. CÍRCULO / OVAL PRONTO
+            if (s.tool === 'ellipse') {
+                const el = document.createElementNS(svgNS, 'ellipse');
+                const cx = (s.x1 + s.x2) / 2;
+                const cy = (s.y1 + s.y2) / 2;
+                const rx = Math.abs(s.x2 - s.x1) / 2;
+                const ry = Math.abs(s.y2 - s.y1) / 2;
+                el.setAttribute('cx', cx.toFixed(1));
+                el.setAttribute('cy', cy.toFixed(1));
+                el.setAttribute('rx', rx.toFixed(1));
+                el.setAttribute('ry', ry.toFixed(1));
+                el.setAttribute('fill', 'none');
+                el.setAttribute('stroke', s.color);
+                el.setAttribute('stroke-width', Math.max(2, s.width * 0.78));
+                el.setAttribute('stroke-opacity', '0.94');
+                return el;
+            }
+
+            // 4. SETA FINA
+            if (s.tool === 'arrow') {
+                const g = document.createElementNS(svgNS, 'g');
+                const strokeW = Math.max(2, s.width * 0.65);
+
+                const line = document.createElementNS(svgNS, 'line');
+                line.setAttribute('x1', s.x1.toFixed(1));
+                line.setAttribute('y1', s.y1.toFixed(1));
+                line.setAttribute('x2', s.x2.toFixed(1));
+                line.setAttribute('y2', s.y2.toFixed(1));
+                line.setAttribute('stroke', s.color);
+                line.setAttribute('stroke-width', strokeW);
+                line.setAttribute('stroke-linecap', 'round');
+                g.appendChild(line);
+
+                const angle = Math.atan2(s.y2 - s.y1, s.x2 - s.x1);
+                const headLen = 10 + s.width * 1.3;
+                const spread = Math.PI / 6.5;
+
+                const hx1 = s.x2 - headLen * Math.cos(angle - spread);
+                const hy1 = s.y2 - headLen * Math.sin(angle - spread);
+                const hx2 = s.x2 - headLen * Math.cos(angle + spread);
+                const hy2 = s.y2 - headLen * Math.sin(angle + spread);
+
+                const head = document.createElementNS(svgNS, 'path');
+                head.setAttribute('d', `M ${hx1.toFixed(1)} ${hy1.toFixed(1)} L ${s.x2.toFixed(1)} ${s.y2.toFixed(1)} L ${hx2.toFixed(1)} ${hy2.toFixed(1)}`);
+                head.setAttribute('fill', 'none');
+                head.setAttribute('stroke', s.color);
+                head.setAttribute('stroke-width', strokeW);
+                head.setAttribute('stroke-linecap', 'round');
+                head.setAttribute('stroke-linejoin', 'round');
+                g.appendChild(head);
+                return g;
+            }
+
+            // 5. CARIMBOS PRONTOS (INTERROGAÇÃO ?, X, CHECKMARK ✓)
+            if (s.tool === 'stamp-question' || s.tool === 'stamp-x' || s.tool === 'stamp-check') {
+                const g = document.createElementNS(svgNS, 'g');
+                const cx = s.x;
+                const cy = s.y;
+                const sz = s.size || 24;
+                const sw = Math.max(2.6, s.width * 0.85);
+
+                if (s.tool === 'stamp-check') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.55 * sz).toFixed(1)} ${(cy + 0.04 * sz).toFixed(1)} L ${(cx - 0.14 * sz).toFixed(1)} ${(cy + 0.45 * sz).toFixed(1)} L ${(cx + 0.58 * sz).toFixed(1)} ${(cy - 0.45 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    p.setAttribute('stroke-linejoin', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-x') {
+                    const p = document.createElementNS(svgNS, 'path');
+                    p.setAttribute('d', `M ${(cx - 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx + 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)} M ${(cx + 0.44 * sz).toFixed(1)} ${(cy - 0.44 * sz).toFixed(1)} L ${(cx - 0.44 * sz).toFixed(1)} ${(cy + 0.44 * sz).toFixed(1)}`);
+                    p.setAttribute('fill', 'none');
+                    p.setAttribute('stroke', s.color);
+                    p.setAttribute('stroke-width', sw);
+                    p.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(p);
+                } else if (s.tool === 'stamp-question') {
+                    const curve = document.createElementNS(svgNS, 'path');
+                    curve.setAttribute('d', `M ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx - 0.28 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.62 * sz).toFixed(1)}, ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.24 * sz).toFixed(1)} C ${(cx + 0.34 * sz).toFixed(1)} ${(cy - 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.02 * sz).toFixed(1)}, ${cx.toFixed(1)} ${(cy + 0.2 * sz).toFixed(1)}`);
+                    curve.setAttribute('fill', 'none');
+                    curve.setAttribute('stroke', s.color);
+                    curve.setAttribute('stroke-width', sw);
+                    curve.setAttribute('stroke-linecap', 'round');
+                    g.appendChild(curve);
+
+                    const dot = document.createElementNS(svgNS, 'circle');
+                    dot.setAttribute('cx', cx.toFixed(1));
+                    dot.setAttribute('cy', (cy + 0.46 * sz).toFixed(1));
+                    dot.setAttribute('r', Math.max(2, sw * 0.62).toFixed(1));
+                    dot.setAttribute('fill', s.color);
+                    g.appendChild(dot);
+                }
+                return g;
+            }
+            return null;
+        }
+
+        function renderAllStrokes() {
+            drawLayer.innerHTML = '';
+            strokes.forEach(s => {
+                const el = createSvgElementForStroke(s);
+                if (el) drawLayer.appendChild(el);
+            });
+            updateNotesSummary();
+        }
+
+        function saveStrokes() {
+            try {
+                const compact = strokes.map(s => {
+                    if (s.tool === 'pen' || s.tool === 'highlighter') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            points: s.points.map(p => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])
+                        };
+                    }
+                    if (s.tool === 'rect' || s.tool === 'ellipse' || s.tool === 'arrow') {
+                        return {
+                            id: s.id, tool: s.tool, color: s.color, width: s.width,
+                            x1: Math.round(s.x1 * 10) / 10, y1: Math.round(s.y1 * 10) / 10,
+                            x2: Math.round(s.x2 * 10) / 10, y2: Math.round(s.y2 * 10) / 10
+                        };
+                    }
+                    return {
+                        id: s.id, tool: s.tool, color: s.color, width: s.width,
+                        x: Math.round(s.x * 10) / 10, y: Math.round(s.y * 10) / 10, size: s.size
+                    };
+                });
+                window.localStorage.setItem(STORAGE_PREFIX + DRAWINGS_KEY, JSON.stringify(compact));
+            } catch (e) {
+                console.warn('Não foi possível salvar os desenhos no localStorage:', e);
+            }
+            updateNotesSummary();
+        }
+
+        function loadStrokes() {
+            try {
+                const raw = window.localStorage.getItem(STORAGE_PREFIX + DRAWINGS_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (Array.isArray(parsed)) {
+                        strokes = parsed;
+                        renderAllStrokes();
+                    }
+                }
+            } catch (e) {
+                strokes = [];
+            }
+        }
+
+        function getRelativePoint(e) {
+            const rect = lessonBook.getBoundingClientRect();
+            return [e.clientX - rect.left, e.clientY - rect.top];
+        }
+
+        function pointToSegmentDist(px, py, x1, y1, x2, y2) {
+            const dx = x2 - x1;
+            const dy = y2 - y1;
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq === 0) return Math.hypot(px - x1, py - y1);
+            let t = ((px - x1) * dx + (py - y1) * dy) / lenSq;
+            t = Math.max(0, Math.min(1, t));
+            return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+        }
+
+        function isPointHittingStroke(x, y, s) {
+            const tol = 18;
+            if (s.tool === 'pen' || s.tool === 'highlighter') {
+                const r = s.tool === 'highlighter' ? Math.max(tol, s.width * 2.5) : tol;
+                for (let i = 0; i < s.points.length; i++) {
+                    if (Math.hypot(s.points[i][0] - x, s.points[i][1] - y) <= r) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'rect') {
+                const minX = Math.min(s.x1, s.x2), maxX = Math.max(s.x1, s.x2);
+                const minY = Math.min(s.y1, s.y2), maxY = Math.max(s.y1, s.y2);
+                return (
+                    pointToSegmentDist(x, y, minX, minY, maxX, minY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, minY, maxX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, maxX, maxY, minX, maxY) <= tol ||
+                    pointToSegmentDist(x, y, minX, maxY, minX, minY) <= tol
+                );
+            }
+            if (s.tool === 'ellipse') {
+                const cx = (s.x1 + s.x2) / 2, cy = (s.y1 + s.y2) / 2;
+                const rx = Math.max(4, Math.abs(s.x2 - s.x1) / 2);
+                const ry = Math.max(4, Math.abs(s.y2 - s.y1) / 2);
+                for (let a = 0; a < 36; a++) {
+                    const rad = (a / 36) * Math.PI * 2;
+                    const ex = cx + rx * Math.cos(rad);
+                    const ey = cy + ry * Math.sin(rad);
+                    if (Math.hypot(ex - x, ey - y) <= tol) return true;
+                }
+                return false;
+            }
+            if (s.tool === 'arrow') {
+                return pointToSegmentDist(x, y, s.x1, s.y1, s.x2, s.y2) <= tol;
+            }
+            if (s.tool.startsWith('stamp-')) {
+                const hitR = Math.max(22, (s.size || 24) * 0.85);
+                return Math.hypot(s.x - x, s.y - y) <= hitR;
+            }
+            return false;
+        }
+
+        function eraseAtPoint(x, y) {
+            const beforeLen = strokes.length;
+            strokes = strokes.filter(s => !isPointHittingStroke(x, y, s));
+            if (strokes.length !== beforeLen) {
+                renderAllStrokes();
+                saveStrokes();
+            }
+        }
+
+        drawLayer.addEventListener('pointerdown', (e) => {
+            if (!penDockOpen) return;
+            if (strokesHidden) toggleDrawingsVisibility();
+            e.preventDefault();
+            try { drawLayer.setPointerCapture(e.pointerId); } catch (err) {}
+            const [x, y] = getRelativePoint(e);
+
+            if (currentTool === 'eraser') {
+                isErasing = true;
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (currentTool.startsWith('stamp-')) {
+                const stampSize = currentPenSize <= 2.5 ? 18 : (currentPenSize <= 4 ? 26 : 36);
+                const stamp = {
+                    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x, y,
+                    size: stampSize
+                };
+                strokes.push(stamp);
+                const el = createSvgElementForStroke(stamp);
+                if (el) drawLayer.appendChild(el);
+                saveStrokes();
+                return;
+            }
+
+            isDrawing = true;
+            const newId = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+
+            if (currentTool === 'pen' || currentTool === 'highlighter') {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    points: [[x, y]]
+                };
+            } else {
+                activeStroke = {
+                    id: newId,
+                    tool: currentTool,
+                    color: currentColor,
+                    width: currentPenSize,
+                    x1: x, y1: y,
+                    x2: x, y2: y
+                };
+            }
+
+            activeEl = createSvgElementForStroke(activeStroke);
+            if (activeEl) drawLayer.appendChild(activeEl);
+        });
+
+        drawLayer.addEventListener('pointermove', (e) => {
+            if (!penDockOpen) return;
+            const [x, y] = getRelativePoint(e);
+
+            if (isErasing && currentTool === 'eraser') {
+                e.preventDefault();
+                eraseAtPoint(x, y);
+                return;
+            }
+
+            if (!isDrawing || !activeStroke || !activeEl) return;
+            e.preventDefault();
+
+            if (activeStroke.tool === 'pen' || activeStroke.tool === 'highlighter') {
+                const pts = activeStroke.points;
+                const prev = pts[pts.length - 1];
+                if ((x - prev[0]) ** 2 + (y - prev[1]) ** 2 >= 9) {
+                    pts.push([x, y]);
+                    activeEl.setAttribute('d', buildSmoothPath(pts));
+                }
+            } else {
+                activeStroke.x2 = x;
+                activeStroke.y2 = y;
+                const updatedEl = createSvgElementForStroke(activeStroke);
+                if (updatedEl) {
+                    drawLayer.replaceChild(updatedEl, activeEl);
+                    activeEl = updatedEl;
+                }
+            }
+        });
+
+        function finishPointerAction() {
+            if (isErasing) {
+                isErasing = false;
+                return;
+            }
+            if (!isDrawing || !activeStroke) return;
+            isDrawing = false;
+
+            if (activeStroke.tool === 'rect' || activeStroke.tool === 'ellipse' || activeStroke.tool === 'arrow') {
+                const dist = Math.hypot(activeStroke.x2 - activeStroke.x1, activeStroke.y2 - activeStroke.y1);
+                if (dist < 6) {
+                    if (activeEl && activeEl.parentNode) activeEl.parentNode.removeChild(activeEl);
+                    activeStroke = null;
+                    activeEl = null;
+                    return;
+                }
+            }
+
+            strokes.push(activeStroke);
+            activeStroke = null;
+            activeEl = null;
+            saveStrokes();
+        }
+
+        drawLayer.addEventListener('pointerup', finishPointerAction);
+        drawLayer.addEventListener('pointercancel', finishPointerAction);
+
+        function togglePenMode() {
+            if (penDockOpen) {
+                closePenDock();
+            } else {
+                openPenDock('pen');
+            }
+        }
+
+        function openPenDock(initialTool) {
+            syncSvgSize();
+            penDockOpen = true;
+            document.documentElement.classList.add('drawing-locked');
+            document.body.classList.add('drawing-locked');
+            document.getElementById('penDock').classList.add('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.add('is-locked-mode');
+            fab.innerHTML = '🔓 Destravar Tela';
+
+            setDrawTool(initialTool || 'pen');
+            if (initialTool === 'highlighter') {
+                const yellowSwatch = document.querySelector('.color-swatch[data-color="#facc15"]');
+                if (yellowSwatch) setDrawColor('#facc15', yellowSwatch);
+            }
+        }
+
+        function closePenDock() {
+            penDockOpen = false;
+            isDrawing = false;
+            isErasing = false;
+            document.documentElement.classList.remove('drawing-locked');
+            document.body.classList.remove('drawing-locked');
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            document.getElementById('penDock').classList.remove('open');
+
+            const fab = document.getElementById('penFab');
+            fab.classList.remove('is-locked-mode');
+            fab.innerHTML = '✏️ Caneta / Formas';
+
+            hideClearDrawConfirm();
+        }
+
+        function setDrawTool(tool) {
+            currentTool = tool;
+            const allToolIds = ['pen', 'highlighter', 'rect', 'ellipse', 'arrow', 'stamp-question', 'stamp-x', 'stamp-check', 'eraser'];
+            allToolIds.forEach(id => {
+                const b = document.getElementById('tool-' + id);
+                if (b) b.className = 'dock-btn';
+            });
+
+            drawLayer.classList.remove('active-pen', 'active-stamp', 'active-eraser');
+            const banner = document.getElementById('penModeBanner');
+            const activeBtn = document.getElementById('tool-' + tool);
+
+            if (tool === 'pen') {
+                if (activeBtn) activeBtn.classList.add('active');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Caneta) — Escreva ou sublinhe livremente sem a tela rolar! Toque em "🔓 Destravar Tela" para rolar.';
+            } else if (tool === 'highlighter') {
+                if (activeBtn) activeBtn.classList.add('active-hl');
+                drawLayer.classList.add('active-pen');
+                banner.textContent = '🔒 Tela TRAVADA (Marca-texto) — Arraste sobre palavras ou regras para destacar sem cobrir o texto.';
+            } else if (tool === 'rect' || tool === 'ellipse' || tool === 'arrow') {
+                if (activeBtn) activeBtn.classList.add('active-shape');
+                drawLayer.classList.add('active-pen');
+                const labelMap = {
+                    rect: 'Retângulo — Toque e arraste para enquadrar uma regra ou frase.',
+                    ellipse: 'Círculo / Oval — Toque e arraste para circular qualquer palavra.',
+                    arrow: 'Seta Fina — Arraste do ponto de origem até a palavra que você quer apontar!'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (' + labelMap[tool] + ')';
+            } else if (tool.startsWith('stamp-')) {
+                if (activeBtn) activeBtn.classList.add('active-stamp');
+                drawLayer.classList.add('active-stamp');
+                const stampNames = {
+                    'stamp-question': 'Interrogação (?)',
+                    'stamp-x': 'Símbolo X (✖️)',
+                    'stamp-check': 'Checkmark Correto (✔️)'
+                };
+                banner.textContent = '🔒 Tela TRAVADA (Carimbo ' + stampNames[tool] + ') — Basta dar 1 toque onde quiser carimbar (mude Fina/Média/Grossa para alterar o tamanho).';
+            } else {
+                if (activeBtn) activeBtn.classList.add('active-er');
+                drawLayer.classList.add('active-eraser');
+                banner.textContent = '🔒 Tela TRAVADA (Borracha) — Toque ou arraste sobre qualquer traço, forma ou carimbo para apagar.';
+            }
+        }
+
+        function setDrawColor(hex, btnEl) {
+            currentColor = hex;
+            document.querySelectorAll('.color-swatch').forEach(s => s.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+            if (currentTool === 'eraser') setDrawTool('pen');
+        }
+
+        function setPenSize(size, btnEl) {
+            currentPenSize = size;
+            document.querySelectorAll('.size-pill').forEach(p => p.classList.remove('selected'));
+            if (btnEl) btnEl.classList.add('selected');
+        }
+
+        function undoLastStroke() {
+            if (strokes.length === 0) {
+                showToast('Não há nenhuma marcação para desfazer.');
+                return;
+            }
+            strokes.pop();
+            renderAllStrokes();
+            saveStrokes();
+        }
+
+        function toggleDrawingsVisibility() {
+            strokesHidden = !strokesHidden;
+            drawLayer.classList.toggle('hidden-strokes', strokesHidden);
+            const btn = document.getElementById('toggleVisBtn');
+            btn.textContent = strokesHidden ? '👁️ Mostrar' : '👁️ Ocultar';
+        }
+
+        function showClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.add('show');
+        }
+        function hideClearDrawConfirm() {
+            document.getElementById('clearDrawConfirm').classList.remove('show');
+        }
+        function confirmClearDrawings() {
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            hideClearDrawConfirm();
+            showToast('🧹 Todas as marcações, formas e carimbos da Aula 37 foram apagados.');
+        }
+
+        // =========================================================================
+        // 4. SISTEMA DE OBSERVAÇÕES AUTO-SALVAS (LOCALSTORAGE + FALLBACK COOKIES)
+        // =========================================================================
+        const saveTimers = {};
+
+        function saveValue(key, val) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                window.localStorage.setItem(fullKey, val);
+            } catch (e) {
+                try {
+                    const encoded = encodeURIComponent(val.slice(0, 1500));
+                    document.cookie = `${fullKey}=${encoded}; max-age=31536000; path=/; SameSite=Lax`;
+                } catch (err) {
+                    console.warn('Armazenamento indisponível:', err);
+                }
+            }
+        }
+
+        function loadValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try {
+                const stored = window.localStorage.getItem(fullKey);
+                if (stored !== null) return stored;
+            } catch (e) {}
+            try {
+                const match = document.cookie.match(new RegExp('(?:^|; )' + fullKey.replace(/[.$?*|{}()[\]\\/+^]/g, '\\$&') + '=([^;]*)'));
+                return match ? decodeURIComponent(match[1]) : '';
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function deleteValue(key) {
+            const fullKey = STORAGE_PREFIX + key;
+            try { window.localStorage.removeItem(fullKey); } catch (e) {}
+            try { document.cookie = `${fullKey}=; max-age=0; path=/; SameSite=Lax`; } catch (e) {}
+        }
+
+        function syncNoteMirror(textarea) {
+            const id = textarea.id;
+            const mirror = document.getElementById('mirror_' + id);
+            const wrapper = document.querySelector(`[data-obs-wrapper="${id}"]`);
+            const text = textarea.value.trim();
+
+            if (mirror) mirror.textContent = textarea.value;
+            if (wrapper) {
+                if (text.length > 0) {
+                    wrapper.classList.add('has-note');
+                    wrapper.classList.remove('empty-note');
+                } else {
+                    wrapper.classList.remove('has-note');
+                    wrapper.classList.add('empty-note');
+                }
+            }
+        }
+
+        function updateNotesSummary() {
+            const textareas = document.querySelectorAll('.obs-textarea');
+            let filled = 0;
+            textareas.forEach(ta => {
+                if (ta.value.trim().length > 0) filled++;
+            });
+            const el = document.getElementById('notesSummary');
+            if (el) {
+                el.textContent = `Salvo automaticamente (${filled}/${textareas.length} observações · ${strokes.length} marcações)`;
+            }
+        }
+
+        function initPersistentFields() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const saved = loadValue(ta.id);
+                if (saved) ta.value = saved;
+                syncNoteMirror(ta);
+
+                ta.addEventListener('input', () => {
+                    saveValue(ta.id, ta.value);
+                    syncNoteMirror(ta);
+                    updateNotesSummary();
+                    syncSvgSize();
+
+                    const badge = document.getElementById('badge_' + ta.id);
+                    if (badge) {
+                        badge.classList.add('visible');
+                        clearTimeout(saveTimers[ta.id]);
+                        saveTimers[ta.id] = setTimeout(() => {
+                            badge.classList.remove('visible');
+                        }, 1800);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.exercise-input').forEach(inp => {
+                const saved = loadValue(inp.id);
+                if (saved) inp.value = saved;
+                inp.addEventListener('input', () => saveValue(inp.id, inp.value));
+            });
+
+            loadStrokes();
+            updateNotesSummary();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('statusToast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3500);
+        }
+
+        function printWithNotes() {
+            closePenDock();
+            document.querySelectorAll('.obs-textarea').forEach(syncNoteMirror);
+            syncSvgSize();
+            window.print();
+        }
+
+        function exportNotesTxt() {
+            const lines = [];
+            lines.push('=====================================================');
+            lines.push('MÉTODO IPA - MINHAS ANOTAÇÕES DA AULA 37');
+            lines.push('Tema: Used to, Be used to e Get used to');
+            lines.push('=====================================================\n');
+
+            let hasAny = false;
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                const val = ta.value.trim();
+                if (val) {
+                    hasAny = true;
+                    const secName = ta.getAttribute('data-section-name') || ta.id;
+                    lines.push(`--- ${secName} ---`);
+                    lines.push(val + '\n');
+                }
+            });
+
+            if (!hasAny) {
+                showToast('Você ainda não escreveu nenhuma observação para exportar.');
+                return;
+            }
+
+            const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'minhas_observacoes_aula37.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('✅ Arquivo "minhas_observacoes_aula37.txt" baixado com sucesso!');
+        }
+
+        function showClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.add('show');
+        }
+        function hideClearConfirm() {
+            document.getElementById('clearConfirmBox').classList.remove('show');
+        }
+
+        function confirmClearAll() {
+            document.querySelectorAll('.obs-textarea').forEach(ta => {
+                ta.value = '';
+                deleteValue(ta.id);
+                syncNoteMirror(ta);
+            });
+            document.querySelectorAll('.exercise-input').forEach(inp => {
+                inp.value = '';
+                deleteValue(inp.id);
+            });
+            strokes = [];
+            renderAllStrokes();
+            saveStrokes();
+            updateNotesSummary();
+            hideClearConfirm();
+            showToast('🗑️ Todas as observações, respostas e marcações da Aula 37 foram limpas.');
+        }
+
+        // =========================================================================
+        // 5. QUIZ INTERATIVO
+        // =========================================================================
+        function checkQuiz(button, isCorrect, qId, explanation) {
+            const parent = button.parentElement;
+            const buttons = parent.querySelectorAll('.quiz-btn');
+            buttons.forEach(btn => btn.disabled = true);
+
+            const feedback = document.getElementById('feedback-' + qId);
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                button.classList.add('correct');
+                feedback.innerHTML = '✅ ' + explanation;
+                feedback.style.background = '#dcfce7';
+                feedback.style.color = '#14532d';
+            } else {
+                button.classList.add('incorrect');
+                buttons.forEach(btn => {
+                    if (btn.getAttribute('onclick').includes('true')) {
+                        btn.classList.add('correct');
+                    }
+                });
+                feedback.innerHTML = '❌ ' + explanation;
+                feedback.style.background = '#fee2e2';
+                feedback.style.color = '#7f1d1d';
+            }
+            syncSvgSize();
+        }
+
+        // =========================================================================
+        // 6. SINTETIZADOR DE VOZ NATIVO (WEB SPEECH API)
+        // =========================================================================
+        let voices = [];
+        let isStoryPlaying = false;
+
+        function loadVoices() {
+            if ('speechSynthesis' in window) {
+                voices = window.speechSynthesis.getVoices();
+            }
+        }
+        loadVoices();
+        if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
             window.speechSynthesis.onvoiceschanged = loadVoices;
         }
 
-        function playAudio(text) {
-            if ('speechSynthesis' in window) {
-                window.speechSynthesis.cancel();
+        function getBestVoice() {
+            if (voices.length === 0) loadVoices();
+            return voices.find(v => /^en(-|_)/i.test(v.lang) && /Google|Premium|Samantha|Microsoft|Natural/i.test(v.name))
+                || voices.find(v => v.lang === 'en-US')
+                || voices.find(v => v.lang.startsWith('en'));
+        }
 
-                const utterance = new SpeechSynthesisUtterance(text);
-                utterance.lang = 'en-US'; // Define idioma base
-                utterance.rate = 0.85; // Velocidade um pouco mais lenta para aprendizado
-
-                if (voices.length === 0) voices = window.speechSynthesis.getVoices();
-
-                // Estratégia de seleção de voz para evitar "sotaque do sistema"
-                // 1. Tenta voz específica "Google US English" (Android) ou "Samantha" (iOS) ou "Premium"
-                // 2. Tenta qualquer voz 'en-US' que não seja localService (geralmente melhores)
-                // 3. Tenta qualquer voz 'en-US'
-                // 4. Tenta qualquer voz que comece com 'en'
-                
-                let targetVoice = voices.find(voice => 
-                    (voice.name.includes('Google') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Premium') && voice.lang === 'en-US') || 
-                    (voice.name.includes('Samantha') && voice.lang === 'en-US')
-                );
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US' && !voice.localService);
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang === 'en-US');
-                }
-
-                if (!targetVoice) {
-                    targetVoice = voices.find(voice => voice.lang.startsWith('en'));
-                }
-
-                if (targetVoice) {
-                    utterance.voice = targetVoice;
-                    // Força o idioma da voz encontrada para garantir
-                    utterance.lang = targetVoice.lang; 
-                }
-
-                window.speechSynthesis.speak(utterance);
-            } else {
-                alert("Desculpe, seu navegador não suporta a reprodução de áudio.");
+        function resetStoryButton() {
+            isStoryPlaying = false;
+            const btn = document.getElementById('storyAudioBtn');
+            if (btn) {
+                btn.textContent = '🔊 Ouvir Texto Completo';
+                btn.classList.remove('stop');
             }
+        }
+
+        function playAudio(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            window.speechSynthesis.cancel();
+            resetStoryButton();
+
+            const u = new SpeechSynthesisUtterance(text);
+            u.rate = 0.86;
+            u.pitch = 1;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            window.speechSynthesis.speak(u);
+        }
+
+        function playSentenceAudio(idx) {
+            const clean = usedToSentences[idx][0].replace(/<\/?b>/g, '');
+            playAudio(clean);
+        }
+
+        function playVocabAudio(idx) {
+            const item = vocabWords[idx];
+            const audioText = item[4] ? item[4] : item[0];
+            playAudio(audioText);
+        }
+
+        function toggleStoryAudio() {
+            if (!('speechSynthesis' in window)) {
+                showToast('⚠️ Seu navegador não oferece leitura de áudio nativa. Use Chrome, Safari ou Edge.');
+                return;
+            }
+            if (isStoryPlaying) {
+                window.speechSynthesis.cancel();
+                resetStoryButton();
+                return;
+            }
+
+            window.speechSynthesis.cancel();
+            isStoryPlaying = true;
+            const btn = document.getElementById('storyAudioBtn');
+            btn.textContent = '⏹ Parar Leitura do Texto';
+            btn.classList.add('stop');
+
+            const u = new SpeechSynthesisUtterance(fullStoryText);
+            u.rate = 0.85;
+            u.pitch = 1;
+            const target = getBestVoice();
+            if (target) {
+                u.voice = target;
+                u.lang = target.lang;
+            } else {
+                u.lang = 'en-US';
+            }
+            u.onend = resetStoryButton;
+            u.onerror = resetStoryButton;
+            window.speechSynthesis.speak(u);
+        }
+
+        // INICIALIZAÇÃO E MONITORAMENTO DE TAMANHO DO LIVRO PARA A CAMADA SVG
+        renderSentencesTable();
+        renderVocabGrid();
+        initPersistentFields();
+        syncSvgSize();
+
+        window.addEventListener('resize', syncSvgSize);
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => syncSvgSize());
+            ro.observe(lessonBook);
         }
     </script>
 </body>
